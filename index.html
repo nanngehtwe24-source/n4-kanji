@@ -1,0 +1,2630 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Neko Japanese Hub | N4 Kanji & Jukugo Spiral Revision</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter, Noto Sans JP, Noto Sans Myanmar -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF9F6',
+            navy: {
+              DEFAULT: '#141E30',
+              deep: '#0F172A',
+              light: '#243B55',
+              soft: '#EEF2F7',
+            },
+            ink: '#1E293B',
+            gold: '#F59E0B',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Myanmar', 'sans-serif'],
+            jp: ['Noto Sans JP', 'sans-serif'],
+            mm: ['Noto Sans Myanmar', 'Inter', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 8px 30px rgba(20, 30, 48, 0.06)',
+            card: '0 4px 16px rgba(20, 30, 48, 0.05)',
+            hover: '0 12px 28px rgba(20, 30, 48, 0.12)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #1E293B;
+      font-family: 'Inter', 'Noto Sans Myanmar', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .jp-text {
+      font-family: 'Noto Sans JP', sans-serif;
+    }
+    .mm-text {
+      font-family: 'Noto Sans Myanmar', 'Inter', sans-serif;
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF9F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #CBD5E1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94A3B8;
+    }
+    /* Flip card animation */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .transform-style-3d {
+      transform-style: preserve-3d;
+    }
+    .backface-hidden {
+      backface-visibility: hidden;
+    }
+    .rotate-y-180 {
+      transform: rotateY(180deg);
+    }
+    /* Paw pattern background accent */
+    .paw-bg {
+      background-image: radial-gradient(#141E3010 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col paw-bg selection:bg-navy selection:text-white">
+
+  <!-- Top Sticky Header -->
+  <header class="sticky top-0 z-40 bg-cream/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Brand Logo (Matches Neko Japanese Hub Logo) -->
+      <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+        <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-navy flex items-center justify-center shadow-md group-hover:scale-105 transition-transform shrink-0">
+          <!-- Custom SVG 3D-shaded white cat paw matching uploaded logo -->
+          <svg class="w-7 h-7 sm:w-8 sm:h-8" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="pawGrad" cx="40%" cy="35%" r="65%">
+                <stop offset="0%" stop-color="#FFFFFF" />
+                <stop offset="75%" stop-color="#F1F5F9" />
+                <stop offset="100%" stop-color="#CBD5E1" />
+              </radialGradient>
+            </defs>
+            <!-- Outer Left Toe -->
+            <ellipse cx="22" cy="48" rx="8.5" ry="11.5" transform="rotate(-24 22 48)" fill="url(#pawGrad)" />
+            <!-- Inner Left Toe -->
+            <ellipse cx="39" cy="31" rx="9" ry="12.5" transform="rotate(-8 39 31)" fill="url(#pawGrad)" />
+            <!-- Inner Right Toe -->
+            <ellipse cx="61" cy="31" rx="9" ry="12.5" transform="rotate(8 61 31)" fill="url(#pawGrad)" />
+            <!-- Outer Right Toe -->
+            <ellipse cx="78" cy="48" rx="8.5" ry="11.5" transform="rotate(24 78 48)" fill="url(#pawGrad)" />
+            <!-- Main Center Palm Pad -->
+            <path d="M50 47C39.5 47 26 57.5 26 68.5C26 76.5 33 79.5 40 77.5C44.5 76.2 47.5 75.5 50 75.5C52.5 75.5 55.5 76.2 60 77.5C67 79.5 74 76.5 74 68.5C74 57.5 60.5 47 50 47Z" fill="url(#pawGrad)" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-lg sm:text-2xl font-extrabold tracking-tight text-ink leading-none">Neko</div>
+          <div class="text-[11px] sm:text-xs font-medium text-slate-600 tracking-wide mt-0.5">Japanese Hub</div>
+        </div>
+      </button>
+
+      <!-- Center / Right Stats & Quick Actions -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <div class="hidden md:flex items-center gap-2 bg-white px-3.5 py-1.5 rounded-full border border-slate-200 shadow-xs text-xs font-semibold text-ink">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>N4 Kanji 111–310</span>
+          <span class="text-slate-300">|</span>
+          <span id="headerProgressText" class="text-navy font-bold">0 / 39 Stages</span>
+        </div>
+
+        <button onclick="openSearchModal()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-ink flex items-center gap-2 text-sm font-medium shadow-xs transition cursor-pointer" title="Search Kanji / Jukugo">
+          <svg class="w-4 h-4 text-navy" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="M21 21l-4.35-4.35"></path>
+          </svg>
+          <span class="hidden sm:inline">ရှာဖွေရန်</span>
+        </button>
+
+        <button onclick="navigateTo('home')" id="navRoadmapBtn" class="px-3.5 py-2 rounded-xl bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+          </svg>
+          <span>Roadmap</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main id="appContainer" class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+    <!-- Dynamic Views Rendered Here -->
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200/80 bg-white/60 py-5 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-navy">Neko Japanese Hub</span>
+        <span>•</span>
+        <span>N4 Kanji & Jukugo Spiral Revision (SYP JLC Curriculum)</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="resetProgressModal()" class="text-slate-400 hover:text-rose-600 transition underline cursor-pointer">Reset Progress</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Search Modal -->
+  <div id="searchModal" class="fixed inset-0 z-50 hidden bg-navy-deep/50 backdrop-blur-xs flex items-start justify-center pt-12 sm:pt-20 px-4">
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-2xl border border-slate-200 overflow-hidden animate-pop">
+      <div class="p-4 border-b border-slate-100 flex items-center gap-3">
+        <svg class="w-5 h-5 text-navy shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <input id="globalSearchInput" type="text" placeholder="Kanji, Hiragana (ဥပမာ- じゅうしょ) သို့မဟုတ် မြန်မာအဓိပ္ပာယ် ရိုက်ရှာပါ..." class="w-full text-sm sm:text-base outline-none bg-transparent text-ink placeholder:text-slate-400" oninput="handleGlobalSearch(this.value)" />
+        <button onclick="closeSearchModal()" class="p-1.5 rounded-lg hover:bg-slate-100 text-slate-500 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+      <div id="searchResultsList" class="max-h-[65vh] overflow-y-auto p-3 sm:p-4 space-y-2 bg-cream/50">
+        <div class="text-center py-8 text-slate-400 text-sm">
+          စာလုံး ၂၀၀ (Kanji 111–310) နှင့် 熟語 အားလုံးကို ရှာဖွေနိုင်ပါသည်။
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Notification / Confirmation Modal (No alert/confirm) -->
+  <div id="customModal" class="fixed inset-0 z-50 hidden bg-navy-deep/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl shadow-2xl border border-slate-200 p-6 animate-pop">
+      <h3 id="modalTitle" class="text-lg font-bold text-ink mb-2"></h3>
+      <p id="modalBody" class="text-sm text-slate-600 mb-6 leading-relaxed"></p>
+      <div id="modalActions" class="flex justify-end gap-3"></div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE CURRICULUM DATA (ALL 20 LESSONS, KANJI #111 - #310 + JUKUGO)
+    // =========================================================================
+    const LESSONS_DATA = [
+      {
+        lesson: 1,
+        titleJp: "住所",
+        titleMm: "လိပ်စာနှင့် နေရာဒေသ",
+        range: "111–120",
+        kanjiList: [
+          { id: 111, kanji: "住", words: [
+            { w: "住む", r: "すむ", m: "နေထိုင်သည်" },
+            { w: "住民", r: "じゅうみん", m: "ပြည်သူပြည်သား" }
+          ]},
+          { id: 112, kanji: "所", words: [
+            { w: "所", r: "ところ", m: "နေရာ" },
+            { w: "住所", r: "じゅうしょ", m: "လိပ်စာ" },
+            { w: "台所", r: "だいどころ", m: "မီးဖိုချောင်" },
+            { w: "場所", r: "ばしょ", m: "တည်နေရာ" }
+          ]},
+          { id: 113, kanji: "京", words: [
+            { w: "東京", r: "とうきょう", m: "တိုကျို" },
+            { w: "東京都", r: "とうきょうと", m: "တိုကျိုမြို့" }
+          ]},
+          { id: 114, kanji: "都", words: [
+            { w: "都合がいい", r: "つごうがいい", m: "အဆင်ပြေသည်" },
+            { w: "首都", r: "しゅと", m: "မြို့တော်" },
+            { w: "京都府", r: "きょうとふ", m: "ကျိုတိုစီရင်စု" }
+          ]},
+          { id: 115, kanji: "府", words: [
+            { w: "大阪府", r: "おおさかふ", m: "အိုဆာကာစီရင်စု" },
+            { w: "政府", r: "せいふ", m: "အစိုးရ" }
+          ]},
+          { id: 116, kanji: "県", words: [
+            { w: "山口県", r: "やまぐちけん", m: "ယာမာဂုချိစီရင်စု" },
+            { w: "県知事", r: "けんちじ", m: "စီရင်စုနယ်မြေ အုပ်ချုပ်ရေးမှူး" }
+          ]},
+          { id: 117, kanji: "市", words: [
+            { w: "京都市", r: "きょうとし", m: "ကျိုတိုမြို့" },
+            { w: "市長", r: "しちょう", m: "မြို့တော်ဝန်" },
+            { w: "市場", r: "いちば", m: "ဈေး" }
+          ]},
+          { id: 118, kanji: "区", words: [
+            { w: "北区", r: "きたく", m: "မြောက်ရပ်ကွက်" },
+            { w: "文京区", r: "ぶんきょうく", m: "Bunkyo ရပ်ကွက်" },
+            { w: "区長", r: "くちょう", m: "ခရိုင်အုပ်ချုပ်ရေးမှူး" }
+          ]},
+          { id: 119, kanji: "町", words: [
+            { w: "町", r: "まち", m: "မြို့" },
+            { w: "下町", r: "したまち", m: "မြို့လယ်ခေါင်" },
+            { w: "町長", r: "ちょうちょう", m: "မြို့နယ်အုပ်ချုပ်ရေးမှူး" }
+          ]},
+          { id: 120, kanji: "村", words: [
+            { w: "村", r: "むら", m: "ရွာ" },
+            { w: "村人", r: "むらびと", m: "ရွာသူ/ရွာသား" },
+            { w: "村長", r: "そんちょう", m: "ရွာသူကြီး" }
+          ]}
+        ]
+      },
+      {
+        lesson: 2,
+        titleJp: "形容詞-1",
+        titleMm: "နာမဝိသေသန (၁)",
+        range: "121–130",
+        kanjiList: [
+          { id: 121, kanji: "明", words: [
+            { w: "明るい", r: "あかるい", m: "လင်းလက်သော/ပွင့်လင်းသော" },
+            { w: "明日", r: "あした・あす", m: "မနက်ဖြန်" },
+            { w: "説明", r: "せつめい", m: "ရှင်းပြချက်" },
+            { w: "発明", r: "はつめい", m: "တီထွင်မှု" }
+          ]},
+          { id: 122, kanji: "暗", words: [
+            { w: "暗い", r: "くらい", m: "မှောင်မိုက်သော" },
+            { w: "暗号", r: "あんごう", m: "လျှို့ဝှက်နံပါတ် (PIN)" }
+          ]},
+          { id: 123, kanji: "遠", words: [
+            { w: "遠い", r: "とおい", m: "ဝေးသော" },
+            { w: "遠足", r: "えんそく", m: "ပျော်ပွဲစားခရီးထွက်ခြင်း" }
+          ]},
+          { id: 124, kanji: "近", words: [
+            { w: "近い", r: "ちかい", m: "နီးသော" },
+            { w: "近所", r: "きんじょ", m: "အိမ်နီးနားချင်း" },
+            { w: "最近", r: "さいきん", m: "အခုတလော" }
+          ]},
+          { id: 125, kanji: "強", words: [
+            { w: "強い", r: "つよい", m: "အားကောင်းသော/ပြင်းသော" },
+            { w: "勉強する", r: "べんきょうする", m: "စာလေ့လာသည်" },
+            { w: "強風", r: "きょうふう", m: "လေပြင်း" }
+          ]},
+          { id: 126, kanji: "弱", words: [
+            { w: "弱い", r: "よわい", m: "အားနည်းသော/ပျော့သော" },
+            { w: "強弱", r: "きょうじゃく", m: "အားသာချက်/အားနည်းချက်" }
+          ]},
+          { id: 127, kanji: "重", words: [
+            { w: "重い", r: "おもい", m: "လေးသော" },
+            { w: "重大な", r: "じゅうだいな", m: "အရေးပါသော" },
+            { w: "体重", r: "たいじゅう", m: "ကိုယ်အလေးချိန်" }
+          ]},
+          { id: 128, kanji: "軽", words: [
+            { w: "軽い", r: "かるい", m: "ပေါ့ပါးသော" },
+            { w: "軽食", r: "けいしょく", m: "အဆာပြေ" }
+          ]},
+          { id: 129, kanji: "太", words: [
+            { w: "太い", r: "ふとい", m: "ဝသော" },
+            { w: "太陽", r: "たいよう", m: "နေမင်းကြီး" }
+          ]},
+          { id: 130, kanji: "細", words: [
+            { w: "細い", r: "ほそい", m: "သေးသွယ်သော" },
+            { w: "細かい", r: "こまかい", m: "သေးနုပ်သော" },
+            { w: "細工", r: "さいく", m: "လက်ရာ" }
+          ]}
+        ]
+      },
+      {
+        lesson: 3,
+        titleJp: "形容詞-2",
+        titleMm: "နာမဝိသေသန (၂)",
+        range: "131–140",
+        kanjiList: [
+          { id: 131, kanji: "特", words: [
+            { w: "特に", r: "とくに", m: "အထူးသဖြင့်" },
+            { w: "特別な", r: "とくべつな", m: "ထူးခြားသော" },
+            { w: "特急", r: "とっきゅう", m: "အထူးအမြန်" }
+          ]},
+          { id: 132, kanji: "別", words: [
+            { w: "別れる", r: "わかれる", m: "ခွဲခွာသည်" },
+            { w: "別々に", r: "べつべつに", m: "သက်သက်စီ" },
+            { w: "区別する", r: "くべつする", m: "(လူ)ခွဲခြားသည်" },
+            { w: "分別する", r: "ぶんべつする", m: "(ပစ္စည်း)ခွဲခြားသည်" }
+          ]},
+          { id: 133, kanji: "有", words: [
+            { w: "有る", r: "ある", m: "ရှိသည်/ဖြစ်သည်" },
+            { w: "有名な", r: "ゆうめいな", m: "နာမည်ကြီးသော" },
+            { w: "有料", r: "ゆうりょう", m: "အခကြေးငွေပေးရသည်" }
+          ]},
+          { id: 134, kanji: "便", words: [
+            { w: "便り", r: "たより", m: "ပေးစာ" },
+            { w: "郵便局", r: "ゆうびんきょく", m: "စာတိုက်" },
+            { w: "船便", r: "ふなびん", m: "ရေကြောင်းစာ" }
+          ]},
+          { id: 135, kanji: "利", words: [
+            { w: "便利な", r: "べんりな", m: "အဆင်ပြေသော" },
+            { w: "利用する", r: "りようする", m: "အသုံးချသည်" },
+            { w: "利子", r: "りし", m: "(ငွေ)အတိုး" },
+            { w: "有利な", r: "ゆうりな", m: "အကျိုးရှိသော" }
+          ]},
+          { id: 136, kanji: "不", words: [
+            { w: "不便な", r: "ふべんな", m: "အဆင်မပြေသော" },
+            { w: "不足する", r: "ふそくする", m: "မလုံလောက်သည်" },
+            { w: "不安な", r: "ふあんな", m: "စိတ်မချရသော/စိုးရိမ်သော" },
+            { w: "不運な", r: "ふうんな", m: "ကံမကောင်းသော" }
+          ]},
+          { id: 137, kanji: "切", words: [
+            { w: "切る", r: "きる", m: "ဖြတ်သည်/ညှပ်သည်/လှီးသည်" },
+            { w: "切手", r: "きって", m: "တံဆိပ်ခေါင်း" },
+            { w: "大切な", r: "たいせつな", m: "အရေးကြီးသော" },
+            { w: "親切な", r: "しんせつな", m: "ကြင်နာတတ်သော" }
+          ]},
+          { id: 138, kanji: "元", words: [
+            { w: "元気な", r: "げんきな", m: "ကျန်းမာသော/တက်ကြွသော" },
+            { w: "元日", r: "がんじつ", m: "နှစ်သစ်ကူးနေ့" },
+            { w: "紀元前", r: "きげんぜん", m: "ခရစ်တော်မတိုင်မီ" }
+          ]},
+          { id: 139, kanji: "好", words: [
+            { w: "好きな", r: "すきな", m: "ကြိုက်နှစ်သက်သော" },
+            { w: "好意", r: "こうい", m: "နှစ်လိုဖွယ်ကောင်းသောစေတနာ" },
+            { w: "好物", r: "こうぶつ", m: "အကြိုက်ဆုံးအစားအစာ" }
+          ]},
+          { id: 140, kanji: "急", words: [
+            { w: "急に", r: "きゅうに", m: "ရုတ်တရက်" },
+            { w: "特急", r: "とっきゅう", m: "အထူးအမြန်" },
+            { w: "急ぐ", r: "いそぐ", m: "အလျင်စလိုဖြစ်သည်" },
+            { w: "急用", r: "きゅうよう", m: "အရေးပေါ်ကိစ္စ" }
+          ]}
+        ]
+      },
+      {
+        lesson: 4,
+        titleJp: "形容詞-3",
+        titleMm: "နာမဝိသေသန (၃)",
+        range: "141–150",
+        kanjiList: [
+          { id: 141, kanji: "低", words: [
+            { w: "低い", r: "ひくい", m: "နိမ့်သော" },
+            { w: "低下する", r: "ていかする", m: "ကျဆင်းသည်" },
+            { w: "低気圧", r: "ていきあつ", m: "လေဖိအားနည်း" }
+          ]},
+          { id: 142, kanji: "広", words: [
+            { w: "広い", r: "ひろい", m: "ကျယ်သော" },
+            { w: "広場", r: "ひろば", m: "ကွင်းပြင်ကျယ်" },
+            { w: "広大な", r: "こうだいな", m: "ကြီးမားကျယ်ပြန့်သော" }
+          ]},
+          { id: 143, kanji: "短", words: [
+            { w: "短い", r: "みじかい", m: "တိုသော" },
+            { w: "短時間", r: "たんじかん", m: "အချိန်တို" }
+          ]},
+          { id: 144, kanji: "良", words: [
+            { w: "良い", r: "よい", m: "ကောင်းသော" },
+            { w: "良心", r: "りょうしん", m: "အသိတရား" }
+          ]},
+          { id: 145, kanji: "悪", words: [
+            { w: "悪い", r: "わるい", m: "ဆိုးသော/မကောင်းသော" },
+            { w: "悪人", r: "あくにん", m: "လူဆိုး" }
+          ]},
+          { id: 146, kanji: "正", words: [
+            { w: "正しい", r: "ただしい", m: "မှန်ကန်သော" },
+            { w: "正月", r: "しょうがつ", m: "နှစ်သစ်ကူး" },
+            { w: "正門", r: "せいもん", m: "အဓိကဝင်ပေါက်" }
+          ]},
+          { id: 147, kanji: "変", words: [
+            { w: "変わる", r: "かわる", m: "ပြောင်းလဲသည်" },
+            { w: "変な", r: "へんな", m: "ထူးဆန်းသော" },
+            { w: "大変な", r: "たいへんな", m: "ခက်ခဲသော/မလွယ်ကူသော" },
+            { w: "変化する", r: "へんかする", m: "ပြောင်းလဲသည်" }
+          ]},
+          { id: 148, kanji: "赤", words: [
+            { w: "赤い", r: "あかい", m: "နီသော" },
+            { w: "赤ちゃん", r: "あかちゃん", m: "မွေးကင်းစကလေး" },
+            { w: "赤信号", r: "あかしんごう", m: "မီးနီ" },
+            { w: "赤道", r: "せきどう", m: "အီကွေတာ" }
+          ]},
+          { id: 149, kanji: "青", words: [
+            { w: "青い", r: "あおい", m: "ပြာသော" },
+            { w: "青空", r: "あおぞら", m: "အပြာရောင်ကောင်းကင်" },
+            { w: "青春", r: "せいしゅん", m: "လူငယ်" }
+          ]},
+          { id: 150, kanji: "黒", words: [
+            { w: "黒い", r: "くろい", m: "မဲသော/နက်သော" },
+            { w: "真っ黒", r: "まっくろ", m: "နက်မှောင်သော" }
+          ]}
+        ]
+      },
+      {
+        lesson: 5,
+        titleJp: "趣味",
+        titleMm: "ဝါသနာနှင့် အနုပညာ",
+        range: "151–160",
+        kanjiList: [
+          { id: 151, kanji: "映", words: [
+            { w: "映す", r: "うつす", m: "ရောင်ပြန်ဟပ်သည်" },
+            { w: "映画", r: "えいが", m: "ရုပ်ရှင်" },
+            { w: "映画館", r: "えいがかん", m: "ရုပ်ရှင်ရုံ" }
+          ]},
+          { id: 152, kanji: "画", words: [
+            { w: "計画", r: "けいかく", m: "အစီအစဉ်" },
+            { w: "画家", r: "がか", m: "ပန်းချီဆရာ" },
+            { w: "日本画", r: "にほんが", m: "ဂျပန်ဆေးရေးပန်းချီ" }
+          ]},
+          { id: 153, kanji: "音", words: [
+            { w: "音", r: "おと", m: "(သက်မဲ့)အသံ" },
+            { w: "発音", r: "はつおん", m: "အသံထွက်" },
+            { w: "高音", r: "こうおん", m: "အမြင့်သံ" }
+          ]},
+          { id: 154, kanji: "楽", words: [
+            { w: "楽しい", r: "たのしい", m: "ပျော်စရာကောင်းသော" },
+            { w: "音楽", r: "おんがく", m: "တေးဂီတ" },
+            { w: "楽な", r: "らくな", m: "သက်တောင့်သက်သာဖြစ်သော" }
+          ]},
+          { id: 155, kanji: "歌", words: [
+            { w: "歌う", r: "うたう", m: "သီချင်းဆိုသည်" },
+            { w: "歌手", r: "かしゅ", m: "အဆိုတော်" }
+          ]},
+          { id: 156, kanji: "写", words: [
+            { w: "写真", r: "しゃしん", m: "ဓာတ်ပုံ" },
+            { w: "写す", r: "うつす", m: "ကော်ပီကူးသည်" }
+          ]},
+          { id: 157, kanji: "真", words: [
+            { w: "真ん中", r: "まんなか", m: "အလယ်" },
+            { w: "真っ白", r: "まっしろ", m: "အဖြူဆွတ်ဆွတ်" },
+            { w: "真実", r: "しんじつ", m: "အမှန်တရား" }
+          ]},
+          { id: 158, kanji: "旅", words: [
+            { w: "旅行する", r: "りょこうする", m: "ခရီးသွားသည်" },
+            { w: "旅館", r: "りょかん", m: "ဂျပန်စတိုင်တည်းခိုရိပ်သာ" },
+            { w: "旅", r: "たび", m: "ခရီး" }
+          ]},
+          { id: 159, kanji: "世", words: [
+            { w: "世話をする", r: "せわをする", m: "ကိစ္စကြီးငယ်ပြုလုပ်သည်/ဂရုစိုက်သည်" },
+            { w: "世の中", r: "よのなか", m: "လောက" },
+            { w: "21世紀", r: "21せいき", m: "၂၁ ရာစုနှစ်" }
+          ]},
+          { id: 160, kanji: "界", words: [
+            { w: "世界", r: "せかい", m: "ကမ္ဘာကြီး" },
+            { w: "政界", r: "せいかい", m: "နိုင်ငံရေးလောက" }
+          ]}
+        ]
+      },
+      {
+        lesson: 6,
+        titleJp: "仕事",
+        titleMm: "အလုပ်အကိုင်",
+        range: "161–170",
+        kanjiList: [
+          { id: 161, kanji: "仕", words: [
+            { w: "仕える", r: "つかえる", m: "ထမ်းရွက်/ထမ်းဆောင်သည်" },
+            { w: "仕事", r: "しごと", m: "အလုပ်" },
+            { w: "仕方がない", r: "しかたがない", m: "နည်းလမ်းမရှိဘူး" }
+          ]},
+          { id: 162, kanji: "事", words: [
+            { w: "火事", r: "かじ", m: "မီးလောင်မှု" },
+            { w: "用事", r: "ようじ", m: "အလုပ်ကိစ္စ" },
+            { w: "大事な", r: "だいじな", m: "အရေးပါသော" },
+            { w: "事", r: "こと", m: "ကိစ္စ" }
+          ]},
+          { id: 163, kanji: "銀", words: [
+            { w: "銀行", r: "ぎんこう", m: "ဘဏ်" },
+            { w: "銀", r: "ぎん", m: "ငွေ" },
+            { w: "銀座", r: "ぎんざ", m: "Ginza" }
+          ]},
+          { id: 164, kanji: "員", words: [
+            { w: "会社員", r: "かいしゃいん", m: "ကုမ္ပဏီဝန်ထမ်း" },
+            { w: "銀行員", r: "ぎんこういん", m: "ဘဏ်ဝန်ထမ်း" },
+            { w: "店員", r: "てんいん", m: "ဆိုင်ဝန်ထမ်း" },
+            { w: "会員", r: "かいいん", m: "အဖွဲ့ဝင်" }
+          ]},
+          { id: 165, kanji: "医", words: [
+            { w: "医者", r: "いしゃ", m: "ဆရာဝန်" },
+            { w: "医学", r: "いがく", m: "ဆေးပညာဘာသာရပ်" },
+            { w: "医院", r: "いいん", m: "ဆေးခန်း" }
+          ]},
+          { id: 166, kanji: "者", words: [
+            { w: "者", r: "もの", m: "လူ" },
+            { w: "歯医者", r: "はいしゃ", m: "သွားဆရာဝန်" },
+            { w: "学者", r: "がくしゃ", m: "ပညာရှင်" },
+            { w: "作者", r: "さくしゃ", m: "စာရေးဆရာ" }
+          ]},
+          { id: 167, kanji: "働", words: [
+            { w: "働く", r: "はたらく", m: "အလုပ်လုပ်သည်" },
+            { w: "労働者", r: "ろうどうしゃ", m: "အလုပ်သမား" }
+          ]},
+          { id: 168, kanji: "屋", words: [
+            { w: "本屋", r: "ほんや", m: "စာအုပ်ဆိုင်" },
+            { w: "屋上", r: "おくじょう", m: "ခေါင်မိုးထပ်" },
+            { w: "八百屋", r: "やおや", m: "ဟင်းသီးဟင်းရွက်ဆိုင်" },
+            { w: "部屋", r: "へや", m: "အခန်း" }
+          ]},
+          { id: 169, kanji: "産", words: [
+            { w: "産む", r: "うむ", m: "မွေးဖွားသည်" },
+            { w: "生産する", r: "せいさんする", m: "ထုတ်လုပ်သည်" },
+            { w: "財産", r: "ざいさん", m: "အမွေအနှစ်/ပိုင်ဆိုင်မှု" }
+          ]},
+          { id: 170, kanji: "業", words: [
+            { w: "産業", r: "さんぎょう", m: "ထုတ်လုပ်ခြင်း/စက်မှုလုပ်ငန်း" },
+            { w: "工業", r: "こうぎょう", m: "စက်မှုလုပ်ငန်း" },
+            { w: "授業", r: "じゅぎょう", m: "အတန်းချိန်" },
+            { w: "本日休業", r: "ほんじつきゅうぎょう", m: "ဒီနေ့ ပိတ်သည်" }
+          ]}
+        ]
+      },
+      {
+        lesson: 7,
+        titleJp: "自然",
+        titleMm: "သဘာဝပတ်ဝန်းကျင်",
+        range: "171–180",
+        kanjiList: [
+          { id: 171, kanji: "林", words: [
+            { w: "林", r: "はやし", m: "သစ်တော" },
+            { w: "小林さん", r: "こばやしさん", m: "Mr/Ms Kobayashi" },
+            { w: "林道", r: "りんどう", m: "တောလမ်း" }
+          ]},
+          { id: 172, kanji: "森", words: [
+            { w: "森", r: "もり", m: "တောအုပ်" },
+            { w: "森さん", r: "もりさん", m: "Mr/Ms Mori" },
+            { w: "森林", r: "しんりん", m: "သစ်တော" }
+          ]},
+          { id: 173, kanji: "地", words: [
+            { w: "地図", r: "ちず", m: "မြေပုံ" },
+            { w: "地下鉄", r: "ちかてつ", m: "မြေအောက်ရထား" },
+            { w: "土地", r: "とち", m: "မြေကြီး/မြေပြင်" },
+            { w: "地震", r: "じしん", m: "မြေငလျင်" }
+          ]},
+          { id: 174, kanji: "池", words: [
+            { w: "池", r: "いけ", m: "ရေကန်" },
+            { w: "電池", r: "でんち", m: "ဓာတ်ခဲ" }
+          ]},
+          { id: 175, kanji: "海", words: [
+            { w: "海", r: "うみ", m: "ပင်လယ်" },
+            { w: "海外", r: "かいがい", m: "ပင်လယ်ရပ်ခြား" },
+            { w: "北海道", r: "ほっかいどう", m: "Hokkaido" }
+          ]},
+          { id: 176, kanji: "洋", words: [
+            { w: "西洋", r: "せいよう", m: "အနောက်တိုင်း" },
+            { w: "東洋", r: "とうよう", m: "အရှေ့တိုင်း" },
+            { w: "洋服", r: "ようふく", m: "အနောက်တိုင်းဝတ်စုံ" },
+            { w: "大西洋", r: "たいせいよう", m: "အတ္တလန္တိတ်သမုဒ္ဒရာ" }
+          ]},
+          { id: 177, kanji: "雪", words: [
+            { w: "雪", r: "ゆき", m: "ဆီးနှင်း" },
+            { w: "大雪", r: "おおゆき", m: "ဆီးနှင်းထူထူ" },
+            { w: "新雪", r: "しんせつ", m: "လတ်ဆတ်တဲ့နှင်း" }
+          ]},
+          { id: 178, kanji: "光", words: [
+            { w: "光", r: "ひかり", m: "အလင်းရောင်" },
+            { w: "光る", r: "ひかる", m: "တောက်ပသည်" },
+            { w: "日光", r: "にっこう", m: "နေရောင်ခြည်" },
+            { w: "観光", r: "かんこう", m: "ကမ္ဘာလှည့်ခရီး" }
+          ]},
+          { id: 179, kanji: "台", words: [
+            { w: "台", r: "だい", m: "စက်ပစ္စည်းအရေအတွက်" },
+            { w: "台所", r: "だいどころ", m: "မီးဖိုခန်း" },
+            { w: "〜台", r: "〜だい", m: "〜စီး/〜လုံး" },
+            { w: "土台", r: "どだい", m: "အခြေခံအုတ်မြစ်" }
+          ]},
+          { id: 180, kanji: "風", words: [
+            { w: "風", r: "かぜ", m: "လေ" },
+            { w: "台風", r: "たいふう", m: "မုန်တိုင်း" },
+            { w: "洋風", r: "ようふう", m: "အနောက်တိုင်းပုံစံ" },
+            { w: "風景", r: "ふうけい", m: "ရှုခင်း" }
+          ]}
+        ]
+      },
+      {
+        lesson: 8,
+        titleJp: "季節",
+        titleMm: "ရာသီဥတု",
+        range: "181–190",
+        kanjiList: [
+          { id: 181, kanji: "季", words: [
+            { w: "四季", r: "しき", m: "လေးရာသီ" }
+          ]},
+          { id: 182, kanji: "節", words: [
+            { w: "季節", r: "きせつ", m: "ရာသီဥတု" },
+            { w: "節分", r: "せつぶん", m: "သရဲနှင်ပွဲတော်" }
+          ]},
+          { id: 183, kanji: "春", words: [
+            { w: "春", r: "はる", m: "နွေဦး" },
+            { w: "青春", r: "せいしゅん", m: "ငယ်ရွယ်မှု" }
+          ]},
+          { id: 184, kanji: "夏", words: [
+            { w: "夏", r: "なつ", m: "နွေရာသီ" },
+            { w: "夏休み", r: "なつやすみ", m: "နွေရာသီပိတ်ရက်" },
+            { w: "夏まつり", r: "なつまつり", m: "နွေရာသီပွဲတော်" },
+            { w: "夏服", r: "なつふく", m: "နွေရာသီအဝတ်အစား" }
+          ]},
+          { id: 185, kanji: "秋", words: [
+            { w: "秋", r: "あき", m: "ဆောင်းဦး" },
+            { w: "秋田県", r: "あきたけん", m: "Akita စီရင်စု" },
+            { w: "秋分の日", r: "しゅうぶんのひ", m: "ဆောင်းဦးကာလရက်" }
+          ]},
+          { id: 186, kanji: "冬", words: [
+            { w: "冬", r: "ふゆ", m: "ဆောင်းရာသီ" },
+            { w: "冬休み", r: "ふゆやすみ", m: "ဆောင်းရာသီပိတ်ရက်" },
+            { w: "春夏秋冬", r: "しゅんかしゅうとう", m: "နွေဦး၊နွေ၊ဆောင်းဦး၊ဆောင်း" }
+          ]},
+          { id: 187, kanji: "暑", words: [
+            { w: "暑い", r: "あつい", m: "ပူသော" },
+            { w: "残暑", r: "ざんしょ", m: "နွေရာသီနှောင်းပိုင်းအပူ" }
+          ]},
+          { id: 188, kanji: "寒", words: [
+            { w: "寒い", r: "さむい", m: "အေးသော" },
+            { w: "寒波", r: "かんぱ", m: "အအေးလှိုင်း" }
+          ]},
+          { id: 189, kanji: "暖", words: [
+            { w: "暖かい", r: "あたたかい", m: "နွေးထွေးသော" },
+            { w: "暖冬", r: "だんとう", m: "နွေးသောဆောင်းရာသီ" },
+            { w: "暖房", r: "だんぼう", m: "အပူပေးစက်" },
+            { w: "温暖化", r: "おんだんか", m: "ပူနွေးလာမှု" }
+          ]},
+          { id: 190, kanji: "涼", words: [
+            { w: "涼しい", r: "すずしい", m: "အေးမြသော" },
+            { w: "涼風", r: "りょうふう", m: "လေအေး" }
+          ]}
+        ]
+      },
+      {
+        lesson: 9,
+        titleJp: "体",
+        titleMm: "ခန္ဓာကိုယ်နှင့် ကျန်းမာရေး",
+        range: "191–200",
+        kanjiList: [
+          { id: 191, kanji: "体", words: [
+            { w: "体", r: "からだ", m: "ခန္ဓာကိုယ်" },
+            { w: "体力", r: "たいりょく", m: "ကိုယ်ခံအား" },
+            { w: "体重", r: "たいじゅう", m: "ကိုယ်အလေးချိန်" }
+          ]},
+          { id: 192, kanji: "頭", words: [
+            { w: "頭", r: "あたま", m: "ဦးခေါင်း" },
+            { w: "頭がいい", r: "あたまがいい", m: "ဉာဏ်ကောင်းသော" },
+            { w: "頭痛", r: "ずつう", m: "ခေါင်းကိုက်ခြင်း" }
+          ]},
+          { id: 193, kanji: "顔", words: [
+            { w: "顔", r: "かお", m: "မျက်နှာ" },
+            { w: "顔色", r: "かおいろ", m: "အသားအရေ/မျက်နှာအရောင်" }
+          ]},
+          { id: 194, kanji: "首", words: [
+            { w: "首", r: "くび", m: "လည်ပင်း" },
+            { w: "首都", r: "しゅと", m: "မြို့တော်" },
+            { w: "手首", r: "てくび", m: "လက်ကောက်ဝတ်" },
+            { w: "首相", r: "しゅしょう", m: "ဝန်ကြီးချုပ်" }
+          ]},
+          { id: 195, kanji: "心", words: [
+            { w: "心", r: "こころ", m: "နှလုံးသား" },
+            { w: "安心する", r: "あんしんする", m: "စိတ်အေးရသည်" },
+            { w: "心配する", r: "しんぱいする", m: "စိတ်ပူသည်" },
+            { w: "中心", r: "ちゅうしん", m: "အလယ်ဗဟို" }
+          ]},
+          { id: 196, kanji: "声", words: [
+            { w: "声", r: "こえ", m: "အသံ(သက်ရှိ)" },
+            { w: "大声", r: "おおごえ", m: "အသံကျယ်ကျယ်" }
+          ]},
+          { id: 197, kanji: "病", words: [
+            { w: "病気", r: "びょうき", m: "အဖျား၊ရောဂါ" },
+            { w: "病院", r: "びょういん", m: "ဆေးရုံ" },
+            { w: "病人", r: "びょうにん", m: "လူနာ" },
+            { w: "急病", r: "きゅうびょう", m: "ရုတ်တရက်ဖျားနာမှု" }
+          ]},
+          { id: 198, kanji: "薬", words: [
+            { w: "薬", r: "くすり", m: "ဆေး" },
+            { w: "目薬", r: "めぐすり", m: "မျက်စင်းဆေး" },
+            { w: "薬品", r: "やくひん", m: "ဆေးပစ္စည်း" }
+          ]},
+          { id: 199, kanji: "科", words: [
+            { w: "科学", r: "かがく", m: "သိပ္ပံပညာရပ်" },
+            { w: "教科書", r: "きょうかしょ", m: "ဖတ်စာအုပ်၊ပုံနှိပ်" },
+            { w: "外科", r: "げか", m: "ခွဲစိတ်ဌာန" }
+          ]},
+          { id: 200, kanji: "内", words: [
+            { w: "内側", r: "うちがわ", m: "အတွင်းဘက်" },
+            { w: "内科", r: "ないか", m: "အတွင်းလူနာဆောင်" },
+            { w: "車内", r: "しゃない", m: "ကားအတွင်း" },
+            { w: "案内する", r: "あんないする", m: "လိုက်လံရှင်းပြသည်" }
+          ]}
+        ]
+      },
+      {
+        lesson: 10,
+        titleJp: "時",
+        titleMm: "အချိန်နာရီ",
+        range: "201–210",
+        kanjiList: [
+          { id: 201, kanji: "朝", words: [
+            { w: "朝", r: "あさ", m: "မနက်ခင်း" },
+            { w: "今朝", r: "けさ", m: "ဒီမနက်" },
+            { w: "朝日", r: "あさひ", m: "မနက်ခင်းနေ" },
+            { w: "朝食", r: "ちょうしょく", m: "မနက်စာ" }
+          ]},
+          { id: 202, kanji: "昼", words: [
+            { w: "昼", r: "ひる", m: "နေ့လည်" },
+            { w: "昼休み", r: "ひるやすみ", m: "နေ့လည်နားချိန်" },
+            { w: "昼ご飯", r: "ひるごはん", m: "နေ့လည်စာ" },
+            { w: "昼食", r: "ちゅうしょく", m: "နေ့လည်စာ" }
+          ]},
+          { id: 203, kanji: "夜", words: [
+            { w: "夜", r: "よる", m: "ညနက်" },
+            { w: "今夜", r: "こんや", m: "ဒီည" },
+            { w: "夜店", r: "よみせ", m: "ညရောင်းဆိုင်" },
+            { w: "夜食", r: "やしょく", m: "ညနက်စာ" }
+          ]},
+          { id: 204, kanji: "夕", words: [
+            { w: "夕日", r: "ゆうひ", m: "နေဝင်ချိန်" },
+            { w: "夕食", r: "ゆうしょく", m: "ညနေစာ" },
+            { w: "七夕", r: "たなばた", m: "ကြယ်ပွဲတော်" }
+          ]},
+          { id: 205, kanji: "方", words: [
+            { w: "読み方", r: "よみかた", m: "ဖတ်ပုံဖတ်နည်း" },
+            { w: "夕方", r: "ゆうがた", m: "ညနေခင်း" },
+            { w: "あの方", r: "あのかた", m: "ဟိုးကပုဂ္ဂိုလ်" },
+            { w: "方法", r: "ほうほう", m: "နည်းလမ်း" }
+          ]},
+          { id: 206, kanji: "晩", words: [
+            { w: "今晩", r: "こんばん", m: "ဒီည" },
+            { w: "毎晩", r: "まいばん", m: "ညတိုင်း" },
+            { w: "晩ご飯", r: "ばんごはん", m: "ညစာ" }
+          ]},
+          { id: 207, kanji: "計", words: [
+            { w: "時計", r: "とけい", m: "နာရီ" },
+            { w: "計画", r: "けいかく", m: "အစီအစဉ်" },
+            { w: "計る", r: "はかる", m: "တိုင်းတာသည်" },
+            { w: "合計", r: "ごうけい", m: "စုစုပေါင်း" }
+          ]},
+          { id: 208, kanji: "曜", words: [
+            { w: "日曜日", r: "にちようび", m: "တနင်္ဂနွေနေ့" },
+            { w: "水曜日", r: "すいようび", m: "ဗုဒ္ဓဟူးနေ့" },
+            { w: "何曜日", r: "なんようび", m: "ဘာနေ့လဲ" }
+          ]},
+          { id: 209, kanji: "以", words: [
+            { w: "以上", r: "いじょう", m: "နှင့်အထက်" },
+            { w: "以下", r: "いか", m: "နှင့်အောက်" },
+            { w: "以外", r: "いがい", m: "မှလွဲ၍" },
+            { w: "以前", r: "いぜん", m: "အရင်" }
+          ]},
+          { id: 210, kanji: "度", words: [
+            { w: "一度", r: "いちど", m: "တစ်ကြိမ်" },
+            { w: "今度", r: "こんど", m: "နောက်တစ်ကြိမ်" },
+            { w: "25度", r: "25ど", m: "25°C" },
+            { w: "温度", r: "おんど", m: "အပူချိန်" }
+          ]}
+        ]
+      },
+      {
+        lesson: 11,
+        titleJp: "動詞-1",
+        titleMm: "ကြိယာများ (၁)",
+        range: "211–220",
+        kanjiList: [
+          { id: 211, kanji: "止", words: [
+            { w: "止まる", r: "とまる", m: "ရပ်သည်" },
+            { w: "中止する", r: "ちゅうしする", m: "ရပ်ဆိုင်းသည်" },
+            { w: "一時停止", r: "いちじていし", m: "ယာယီရပ်ဆိုင်းခြင်း" }
+          ]},
+          { id: 212, kanji: "歩", words: [
+            { w: "歩く", r: "あるく", m: "လမ်းလျှောက်သည်" },
+            { w: "散歩する", r: "さんぽする", m: "လမ်းလျှောက်ထွက်သည်" },
+            { w: "進歩する", r: "しんぽする", m: "တိုးတက်သည်" },
+            { w: "横断歩道", r: "おうだんほどう", m: "လူကူးမျဉ်းကြား" }
+          ]},
+          { id: 213, kanji: "走", words: [
+            { w: "走る", r: "はしる", m: "ပြေးသည်" },
+            { w: "力走する", r: "りきそうする", m: "ပြေးနိုင်သလောက်ပြေးသည်" }
+          ]},
+          { id: 214, kanji: "起", words: [
+            { w: "起きる", r: "おきる", m: "ထသည်" },
+            { w: "早起き", r: "はやおき", m: "မနက်အစောထသူ" },
+            { w: "起業家", r: "きぎょうか", m: "စီးပွားရေးလုပ်ငန်းရှင်" }
+          ]},
+          { id: 215, kanji: "持", words: [
+            { w: "持つ", r: "もつ", m: "ကိုင်ဆောင်သည်" },
+            { w: "気持ち", r: "きもち", m: "စိတ်ခံစားချက်" },
+            { w: "持ち物", r: "もちもの", m: "ကိုယ်ပိုင်ပစ္စည်း" },
+            { w: "支持する", r: "しじする", m: "ထောက်ခံအားပေးသည်" }
+          ]},
+          { id: 216, kanji: "待", words: [
+            { w: "待つ", r: "まつ", m: "စောင့်သည်" },
+            { w: "待ち合わせ", r: "まちあわせ", m: "ချိန်းဆိုသည်" },
+            { w: "招待する", r: "しょうたいする", m: "ဖိတ်ကြားသည်" },
+            { w: "期待する", r: "きたいする", m: "မျှော်လင့်သည်" }
+          ]},
+          { id: 217, kanji: "借", words: [
+            { w: "借りる", r: "かりる", m: "ချေးယူသည်" },
+            { w: "借金", r: "しゃっきん", m: "အကြွေး" }
+          ]},
+          { id: 218, kanji: "貸", words: [
+            { w: "貸す", r: "かす", m: "ချေးပေးသည်" },
+            { w: "貸家", r: "かしや", m: "အိမ်ငှား" },
+            { w: "賃貸マンション", r: "ちんたいマンション", m: "အငှားတိုက်ခန်း" }
+          ]},
+          { id: 219, kanji: "始", words: [
+            { w: "始める", r: "はじめる", m: "စသည်" },
+            { w: "開始する", r: "かいしする", m: "စတင်သည်" },
+            { w: "始発", r: "しはつ", m: "ပထမဆုံးရထား" }
+          ]},
+          { id: 220, kanji: "終", words: [
+            { w: "終わる", r: "おわる", m: "ပြီးဆုံးသည်" },
+            { w: "終電", r: "しゅうでん", m: "နောက်ဆုံးရထား" },
+            { w: "最終回", r: "さいしゅうかい", m: "နောက်ဆုံးပိုင်း" }
+          ]}
+        ]
+      },
+      {
+        lesson: 12,
+        titleJp: "家族",
+        titleMm: "မိသားစု",
+        range: "221–230",
+        kanjiList: [
+          { id: 221, kanji: "家", words: [
+            { w: "家", r: "いえ", m: "အိမ်" },
+            { w: "画家", r: "がか", m: "ပန်းချီဆရာ" },
+            { w: "家内", r: "かない", m: "မိန်းမ(ဇနီး)" },
+            { w: "家庭", r: "かてい", m: "အိမ်ထောင်စု" }
+          ]},
+          { id: 222, kanji: "族", words: [
+            { w: "家族", r: "かぞく", m: "မိသားစု" },
+            { w: "民族", r: "みんぞく", m: "တိုင်းရင်းသား" },
+            { w: "水族館", r: "すいぞくかん", m: "ငါးပြတိုက်" }
+          ]},
+          { id: 223, kanji: "私", words: [
+            { w: "私", r: "わたし", m: "ကျွန်တော်/ကျွန်မ" },
+            { w: "私立大学", r: "しりつだいがく", m: "ပုဂ္ဂလိကတက္ကသိုလ်" },
+            { w: "私生活", r: "しせいかつ", m: "ကိုယ်ပိုင်ဘဝ" }
+          ]},
+          { id: 224, kanji: "自", words: [
+            { w: "自分", r: "じぶん", m: "မိမိကိုယ်တိုင်" },
+            { w: "自動ドア", r: "じどうドア", m: "အော်တိုတံခါး" },
+            { w: "自由", r: "じゆう", m: "လွတ်လပ်မှု" },
+            { w: "自然", r: "しぜん", m: "သဘာဝ" }
+          ]},
+          { id: 225, kanji: "親", words: [
+            { w: "親", r: "おや", m: "မိဘ" },
+            { w: "母親", r: "ははおや", m: "မိခင်" },
+            { w: "親切な", r: "しんせつな", m: "ကြင်နာတတ်သော" },
+            { w: "親しい", r: "したしい", m: "ရင်းနှီးသော" }
+          ]},
+          { id: 226, kanji: "両", words: [
+            { w: "両親", r: "りょうしん", m: "မိဘနှစ်ပါး" },
+            { w: "両方", r: "りょうほう", m: "နှစ်ခုစလုံး" },
+            { w: "両手", r: "りょうて", m: "လက်နှစ်ဖက်" },
+            { w: "両替", r: "りょうがえ", m: "ပိုက်ဆံလဲလှယ်ခြင်း" }
+          ]},
+          { id: 227, kanji: "兄", words: [
+            { w: "兄", r: "あに", m: "အစ်ကို(မိမိ၏)" },
+            { w: "お兄さん", r: "おにいさん", m: "အစ်ကို(တစ်ပါးသူ၏)" }
+          ]},
+          { id: 228, kanji: "弟", words: [
+            { w: "弟", r: "おとうと", m: "ညီလေး/မောင်လေး" },
+            { w: "兄弟", r: "きょうだい", m: "မွေးချင်းမောင်နှမ" }
+          ]},
+          { id: 229, kanji: "姉", words: [
+            { w: "姉", r: "あね", m: "အစ်မ(မိမိ၏)" },
+            { w: "お姉さん", r: "おねえさん", m: "အစ်မ(တစ်ပါးသူ၏)" }
+          ]},
+          { id: 230, kanji: "妹", words: [
+            { w: "妹", r: "いもうと", m: "ညီမလေး" },
+            { w: "姉妹", r: "しまい", m: "ညီအစ်မ" },
+            { w: "姉妹都市", r: "しまいとし", m: "ချစ်ကြည်ရေးယူထားသောမြို့" }
+          ]}
+        ]
+      },
+      {
+        lesson: 13,
+        titleJp: "生活",
+        titleMm: "နေထိုင်မှုဘဝ",
+        range: "231–240",
+        kanjiList: [
+          { id: 231, kanji: "活", words: [
+            { w: "生活", r: "せいかつ", m: "နေထိုင်မှု" },
+            { w: "活動", r: "かつどう", m: "လှုပ်ရှားမှု" },
+            { w: "活発な", r: "かっぱつな", m: "တက်ကြွသော" }
+          ]},
+          { id: 232, kanji: "回", words: [
+            { w: "回す", r: "まわす", m: "လှည့်သည်" },
+            { w: "一回", r: "いっかい", m: "တစ်ကြိမ်" },
+            { w: "前回", r: "ぜんかい", m: "အရင်တစ်ကြိမ်" },
+            { w: "回転ずし", r: "かいてんずし", m: "အော်တိုလှည့်ဆူရှီ" }
+          ]},
+          { id: 233, kanji: "主", words: [
+            { w: "主人", r: "しゅじん", m: "ခင်ပွန်း/အိမ်ရှင်" },
+            { w: "主食", r: "しゅしょく", m: "အဓိကအစားအစာ" },
+            { w: "主な", r: "おもな", m: "အဓိကကျသော" },
+            { w: "持ち主", r: "もちぬし", m: "ပိုင်ရှင်" }
+          ]},
+          { id: 234, kanji: "色", words: [
+            { w: "色", r: "いろ", m: "အရောင်" },
+            { w: "茶色", r: "ちゃいろ", m: "အညိုရောင်" },
+            { w: "特色", r: "とくしょく", m: "ထူးခြားချက်" },
+            { w: "景色", r: "けしき", m: "ရှုခင်း" }
+          ]},
+          { id: 235, kanji: "形", words: [
+            { w: "形", r: "かたち", m: "ပုံသဏ္ဌာန်" },
+            { w: "人形", r: "にんぎょう", m: "လူရုပ်" },
+            { w: "正方形", r: "せいほうけい", m: "စတုရန်း" },
+            { w: "図形", r: "ずけい", m: "ရုပ်ပုံ" }
+          ]},
+          { id: 236, kanji: "品", words: [
+            { w: "品物", r: "しなもの", m: "ကုန်ပစ္စည်း" },
+            { w: "食料品", r: "しょくりょうひん", m: "စားသောက်ကုန်" },
+            { w: "電気製品", r: "でんきせいひん", m: "လျှပ်စစ်ပစ္စည်း" },
+            { w: "作品", r: "さくひん", m: "လက်ရာ" }
+          ]},
+          { id: 237, kanji: "民", words: [
+            { w: "国民", r: "こくみん", m: "နိုင်ငံသား" },
+            { w: "市民", r: "しみん", m: "မြို့သူ/မြို့သား" },
+            { w: "民族", r: "みんぞく", m: "မျိုးနွယ်" },
+            { w: "民主主義", r: "みんしゅしゅぎ", m: "ဒီမိုကရေစီ" }
+          ]},
+          { id: 238, kanji: "服", words: [
+            { w: "服", r: "ふく", m: "အဝတ်အစား" },
+            { w: "洋服", r: "ようふく", m: "အနောက်တိုင်းဝတ်စုံ" },
+            { w: "和服", r: "わふく", m: "ဂျပန်စတိုင်အဝတ်အစား" },
+            { w: "制服", r: "せいふく", m: "တူညီဝတ်စုံ" }
+          ]},
+          { id: 239, kanji: "犬", words: [
+            { w: "犬", r: "いぬ", m: "ခွေး" },
+            { w: "子犬", r: "こいぬ", m: "ခွေးကလေး" },
+            { w: "日本犬", r: "にほんけん", m: "ဂျပန်ခွေး" }
+          ]},
+          { id: 240, kanji: "同", words: [
+            { w: "同じ", r: "おなじ", m: "တူညီသော" },
+            { w: "同時に", r: "どうじに", m: "တစ်ချိန်တည်းမှာ" },
+            { w: "同級生", r: "どうきゅうせい", m: "အတန်းဖော်" }
+          ]}
+        ]
+      },
+      {
+        lesson: 14,
+        titleJp: "食べ物",
+        titleMm: "အစားအသောက်",
+        range: "241–250",
+        kanjiList: [
+          { id: 241, kanji: "米", words: [
+            { w: "米", r: "こめ", m: "ဆန်" },
+            { w: "米国", r: "べいこく", m: "အမေရိကန်နိုင်ငံ (U.S.A)" },
+            { w: "白米", r: "はくまい", m: "ဆန်ဖြူ" }
+          ]},
+          { id: 242, kanji: "料", words: [
+            { w: "料金", r: "りょうきん", m: "အခကြေးငွေ" },
+            { w: "食料品", r: "しょくりょうひん", m: "စားစရာ" },
+            { w: "資料", r: "しりょう", m: "စာရွက်စာတမ်း" },
+            { w: "材料", r: "ざいりょう", m: "ပါဝင်ပစ္စည်း" }
+          ]},
+          { id: 243, kanji: "理", words: [
+            { w: "料理", r: "りょうり", m: "ဟင်းချက်ခြင်း" },
+            { w: "地理", r: "ちり", m: "ပထဝီ" },
+            { w: "無理な", r: "むりな", m: "မဖြစ်နိုင်သော" },
+            { w: "理由", r: "りゆう", m: "အကြောင်းပြချက်" }
+          ]},
+          { id: 244, kanji: "肉", words: [
+            { w: "肉", r: "にく", m: "အသား" },
+            { w: "牛肉", r: "ぎゅうにく", m: "အမဲသား" },
+            { w: "肉屋", r: "にくや", m: "အသားဆိုင်" },
+            { w: "筋肉", r: "きんにく", m: "ကြွက်သား" }
+          ]},
+          { id: 245, kanji: "鳥", words: [
+            { w: "鳥", r: "とり", m: "ငှက်" },
+            { w: "小鳥", r: "ことり", m: "ငှက်ကလေး" },
+            { w: "白鳥", r: "はくちょう", m: "ငန်း" }
+          ]},
+          { id: 246, kanji: "野", words: [
+            { w: "野原", r: "のはら", m: "လွင်ပြင်" },
+            { w: "野鳥", r: "やちょう", m: "ငှက်ရိုင်း" },
+            { w: "分野", r: "ぶんや", m: "နယ်ပယ်" }
+          ]},
+          { id: 247, kanji: "菜", words: [
+            { w: "野菜", r: "やさい", m: "ဟင်းသီးဟင်းရွက်" },
+            { w: "菜食", r: "さいしょく", m: "သက်သက်လွတ်စားခြင်း" },
+            { w: "青菜", r: "あおな", m: "အစိမ်းရောင်ဟင်းရွက်" }
+          ]},
+          { id: 248, kanji: "茶", words: [
+            { w: "お茶", r: "おちゃ", m: "ရေနွေးကြမ်း" },
+            { w: "茶色", r: "ちゃいろ", m: "အညိုရောင်" },
+            { w: "喫茶店", r: "きっさてん", m: "လက်ဖက်ရည်ဆိုင်" },
+            { w: "紅茶", r: "こうちゃ", m: "လက်ဖက်ရည်" }
+          ]},
+          { id: 249, kanji: "飯", words: [
+            { w: "ご飯", r: "ごはん", m: "ထမင်း" },
+            { w: "夕飯", r: "ゆうはん", m: "ညနေစာ" },
+            { w: "晩ご飯", r: "ばんごはん", m: "ညစာ" },
+            { w: "昼飯", r: "ひるめし", m: "နေ့လည်စာ" }
+          ]},
+          { id: 250, kanji: "味", words: [
+            { w: "味", r: "あじ", m: "အရသာ" },
+            { w: "意味", r: "いみ", m: "အဓိပ္ပာယ်" },
+            { w: "趣味", r: "しゅみ", m: "ဝါသနာ" },
+            { w: "興味", r: "きょうみ", m: "စိတ်ဝင်စားမှု" }
+          ]}
+        ]
+      },
+      {
+        lesson: 15,
+        titleJp: "部首",
+        titleMm: "အခြေခံစာလုံးအစိတ်အပိုင်းများ",
+        range: "251–260",
+        kanjiList: [
+          { id: 251, kanji: "代", words: [
+            { w: "代わる", r: "かわる", m: "အစားထိုးသည်" },
+            { w: "代わりに", r: "かわりに", m: "အစား/ကိုယ်စား" },
+            { w: "時代", r: "じだい", m: "ခေတ်" },
+            { w: "ガス代", r: "ガスだい", m: "ဂတ်စ်အသုံးပြုခ" }
+          ]},
+          { id: 252, kanji: "使", words: [
+            { w: "使う", r: "つかう", m: "အသုံးပြုသည်" },
+            { w: "大使館", r: "たいしかん", m: "သံရုံး" },
+            { w: "使用中", r: "しようちゅう", m: "အသုံးပြုနေဆဲ" }
+          ]},
+          { id: 253, kanji: "作", words: [
+            { w: "作る", r: "つくる", m: "ပြုလုပ်သည်" },
+            { w: "作文", r: "さくぶん", m: "စာစီစာကုံး" },
+            { w: "作家", r: "さっか", m: "စာရေးဆရာ" },
+            { w: "作業", r: "さぎょう", m: "လုပ်ငန်းဆောင်တာ" }
+          ]},
+          { id: 254, kanji: "化", words: [
+            { w: "変化する", r: "へんかする", m: "ပြောင်းလဲသည်" },
+            { w: "文化", r: "ぶんか", m: "ယဉ်ကျေးမှု" },
+            { w: "化学", r: "かがく", m: "ဓာတုဗေဒပညာရပ်" },
+            { w: "映画化", r: "えいがか", m: "ရုပ်ရှင်အဖြစ်ပြောင်းလဲသည်" }
+          ]},
+          { id: 255, kanji: "信", words: [
+            { w: "信じる", r: "しんじる", m: "ယုံကြည်သည်" },
+            { w: "信号", r: "しんごう", m: "မီးပွိုင့်" },
+            { w: "自信", r: "じしん", m: "မိမိကိုယ်ကိုယုံကြည်မှု" },
+            { w: "通信", r: "つうしん", m: "ဆက်သွယ်ရေး" }
+          ]},
+          { id: 256, kanji: "進", words: [
+            { w: "進む", r: "すすむ", m: "ရှေ့ဆက်သည်" },
+            { w: "進歩", r: "しんぽ", m: "တိုးတက်မှု" },
+            { w: "先進国", r: "せんしんこく", m: "ဖွံ့ဖြိုးပြီးနိုင်ငံ" }
+          ]},
+          { id: 257, kanji: "送", words: [
+            { w: "送る", r: "おくる", m: "ပို့သည်" },
+            { w: "送金", r: "そうきん", m: "ငွေလွှဲခြင်း" },
+            { w: "放送", r: "ほうそう", m: "ထုတ်လွှင့်မှု" },
+            { w: "送信", r: "そうしん", m: "E-mail ပို့ခြင်း" }
+          ]},
+          { id: 258, kanji: "返", words: [
+            { w: "返す", r: "かえす", m: "ပြန်ပေးသည်" },
+            { w: "返事", r: "へんじ", m: "reply ပြန်ခြင်း" },
+            { w: "返信", r: "へんしん", m: "E-mail ပြန်စာ" },
+            { w: "くり返す", r: "くりかえす", m: "ထပ်ခါထပ်ခါလုပ်သည်" }
+          ]},
+          { id: 259, kanji: "洗", words: [
+            { w: "洗う", r: "あらう", m: "ဆေးကြောသည်" },
+            { w: "手洗い", r: "てあらい", m: "လက်ဆေးခြင်း" },
+            { w: "お手洗い", r: "おてあらい", m: "အိမ်သာ" },
+            { w: "洗濯", r: "せんたく", m: "အဝတ်လျှော်ခြင်း" }
+          ]},
+          { id: 260, kanji: "注", words: [
+            { w: "注意する", r: "ちゅういする", m: "သတိထားသည်" },
+            { w: "注文する", r: "ちゅうもんする", m: "အော်ဒါမှာသည်" },
+            { w: "注射", r: "ちゅうしゃ", m: "ဆေးထိုးခြင်း" }
+          ]}
+        ]
+      },
+      {
+        lesson: 16,
+        titleJp: "場所",
+        titleMm: "အဆောက်အအုံနှင့် နေရာများ",
+        range: "261–270",
+        kanjiList: [
+          { id: 261, kanji: "場", words: [
+            { w: "場所", r: "ばしょ", m: "နေရာ" },
+            { w: "工場", r: "こうじょう", m: "စက်ရုံ" },
+            { w: "広場", r: "ひろば", m: "လွင်ပြင်ကျယ်" },
+            { w: "運動場", r: "うんどうじょう", m: "အားကစားကွင်း" }
+          ]},
+          { id: 262, kanji: "建", words: [
+            { w: "建てる", r: "たてる", m: "ဆောက်လုပ်သည်" },
+            { w: "建物", r: "たてもの", m: "အဆောက်အအုံ" },
+            { w: "建築", r: "けんちく", m: "ဗိသုကာ" }
+          ]},
+          { id: 263, kanji: "物", words: [
+            { w: "物", r: "もの", m: "ပစ္စည်း" },
+            { w: "買い物", r: "かいもの", m: "ဈေးဝယ်ခြင်း" },
+            { w: "動物", r: "どうぶつ", m: "တိရစ္ဆာန်" },
+            { w: "荷物", r: "にもつ", m: "အထုပ်အပိုး" }
+          ]},
+          { id: 264, kanji: "院", words: [
+            { w: "病院", r: "びょういん", m: "ဆေးရုံ" },
+            { w: "入院する", r: "にゅういんする", m: "ဆေးရုံတက်သည်" },
+            { w: "大学院", r: "だいがくいん", m: "ဘွဲ့လွန်" }
+          ]},
+          { id: 265, kanji: "館", words: [
+            { w: "映画館", r: "えいがかん", m: "ရုပ်ရှင်ရုံ" },
+            { w: "大使館", r: "たいしかん", m: "သံရုံး" },
+            { w: "旅館", r: "りょかん", m: "ဂျပန်စတိုင်တည်းခိုခန်း" },
+            { w: "美術館", r: "びじゅつかん", m: "အနုပညာပြတိုက်" }
+          ]},
+          { id: 266, kanji: "堂", words: [
+            { w: "食堂", r: "しょくどう", m: "ထမင်းစားဆောင်" },
+            { w: "講堂", r: "こうどう", m: "ဟောပြောပွဲခန်းမ" }
+          ]},
+          { id: 267, kanji: "室", words: [
+            { w: "教室", r: "きょうしつ", m: "စာသင်ခန်း" },
+            { w: "地下室", r: "ちかしつ", m: "မြေအောက်ခန်း" },
+            { w: "待合室", r: "まちあいしつ", m: "စောင့်ဆိုင်းခန်း" },
+            { w: "事務室", r: "じむしつ", m: "ရုံးခန်း" }
+          ]},
+          { id: 268, kanji: "工", words: [
+            { w: "工場", r: "こうじょう", m: "စက်ရုံ" },
+            { w: "工事", r: "こうじ", m: "ဆောက်လုပ်ရေးပိုင်း" },
+            { w: "工業", r: "こうぎょう", m: "ထုတ်လုပ်မှု" },
+            { w: "工作", r: "こうさく", m: "လက်မှုပညာ" }
+          ]},
+          { id: 269, kanji: "図", words: [
+            { w: "図", r: "ず", m: "ပုံ" },
+            { w: "地図", r: "ちず", m: "မြေပုံ" },
+            { w: "図書館", r: "としょかん", m: "စာကြည့်တိုက်" },
+            { w: "合図", r: "あいず", m: "အချက်ပြခြင်း" }
+          ]},
+          { id: 270, kanji: "号", words: [
+            { w: "信号", r: "しんごう", m: "မီးပွိုင့်" },
+            { w: "電話番号", r: "でんわばんごう", m: "ဖုန်းနံပါတ်" },
+            { w: "三号室", r: "さんごうしつ", m: "အခန်းနံပါတ်-၃" },
+            { w: "号令", r: "ごうれい", m: "အမိန့်ပေးသံ" }
+          ]}
+        ]
+      },
+      {
+        lesson: 17,
+        titleJp: "交通",
+        titleMm: "လမ်းပန်းဆက်သွယ်ရေး",
+        range: "271–280",
+        kanjiList: [
+          { id: 271, kanji: "交", words: [
+            { w: "交わる", r: "まじわる", m: "ရောနှောသည်" },
+            { w: "交通", r: "こうつう", m: "လမ်းပန်းဆက်သွယ်ရေး" },
+            { w: "交差点", r: "こうさてん", m: "လမ်းဆုံ/လမ်းခွ" },
+            { w: "交番", r: "こうばん", m: "ရဲကင်း" },
+            { w: "交代", r: "こうたい", m: "အလှည့်ကျပြောင်းလဲခြင်း" }
+          ]},
+          { id: 272, kanji: "通", words: [
+            { w: "通る", r: "とおる", m: "ဖြတ်ကူးသည်" },
+            { w: "通う", r: "かよう", m: "အသွားအပြန်လုပ်သည်" },
+            { w: "通学", r: "つうがく", m: "ကျောင်းအသွားအပြန်လုပ်သည်" },
+            { w: "大通り", r: "おおどおり", m: "အဓိကလမ်း" }
+          ]},
+          { id: 273, kanji: "動", words: [
+            { w: "動く", r: "うごく", m: "ရွေ့လျားသည်" },
+            { w: "運動", r: "うんどう", m: "ကိုယ်လက်လေ့ကျင့်ခန်း" },
+            { w: "自動車", r: "じどうしゃ", m: "မော်တော်ကား" },
+            { w: "動物", r: "どうぶつ", m: "တိရစ္ဆာန်" }
+          ]},
+          { id: 274, kanji: "乗", words: [
+            { w: "乗る", r: "のる", m: "စီးသည်" },
+            { w: "乗り場", r: "のりば", m: "မှတ်တိုင်" },
+            { w: "乗車券", r: "じょうしゃけん", m: "ယာဉ်စီးလက်မှတ်" }
+          ]},
+          { id: 275, kanji: "降", words: [
+            { w: "降りる", r: "おりる", m: "ဆင်းသည်" },
+            { w: "降る", r: "ふる", m: "မိုးရွာသည်" },
+            { w: "乗り降り", r: "のりおり", m: "အတက်အဆင်း" },
+            { w: "降雨量", r: "こううりょう", m: "မိုးရေချိန်ပမာဏ" }
+          ]},
+          { id: 276, kanji: "運", words: [
+            { w: "運ぶ", r: "はこぶ", m: "သယ်ဆောင်သည်" },
+            { w: "運動", r: "うんどう", m: "ကိုယ်လက်လေ့ကျင့်ခန်း" },
+            { w: "運", r: "うん", m: "ကံကြမ္မာ" },
+            { w: "運賃", r: "うんちん", m: "ယာဉ်စီးခ" }
+          ]},
+          { id: 277, kanji: "転", words: [
+            { w: "運転する", r: "うんてんする", m: "ကားမောင်းသည်" },
+            { w: "自転車", r: "じてんしゃ", m: "စက်ဘီး" },
+            { w: "回転", r: "かいてん", m: "လည်ပတ်မှု" },
+            { w: "転勤", r: "てんきん", m: "အလုပ်ပြောင်းခြင်း" }
+          ]},
+          { id: 278, kanji: "帰", words: [
+            { w: "帰る", r: "かえる", m: "ပြန်သည်" },
+            { w: "帰国する", r: "きこくする", m: "ကိုယ့်နိုင်ငံကိုပြန်သည်" },
+            { w: "お帰りなさい", r: "おかえりなさい", m: "ကြိုဆိုပါသည်" }
+          ]},
+          { id: 279, kanji: "発", words: [
+            { w: "出発する", r: "しゅっぱつする", m: "ထွက်ခွာသည်" },
+            { w: "発見", r: "はっけん", m: "ရှာဖွေတွေ့ရှိမှု" },
+            { w: "発明", r: "はつめい", m: "စွန့်ဦးတီထွင်မှု" },
+            { w: "発車", r: "はっしゃ", m: "ရထား/ကား ထွက်ခွာခြင်း" }
+          ]},
+          { id: 280, kanji: "着", words: [
+            { w: "着る", r: "きる", m: "ဝတ်ဆင်သည်" },
+            { w: "着く", r: "つく", m: "ဆိုက်ရောက်သည်" },
+            { w: "着物", r: "きもの", m: "ကီမိုနို" },
+            { w: "着信", r: "ちゃくしん", m: "E-mail/ဖုန်း ဝင်သည်" }
+          ]}
+        ]
+      },
+      {
+        lesson: 18,
+        titleJp: "学校-1",
+        titleMm: "ကျောင်းနှင့် ပညာရေး (၁)",
+        range: "281–290",
+        kanjiList: [
+          { id: 281, kanji: "漢", words: [
+            { w: "漢字", r: "かんじ", m: "ခန်းဂျိစာလုံး" },
+            { w: "漢方薬", r: "かんぽうやく", m: "တရုတ်တိုင်းရင်းဆေး" }
+          ]},
+          { id: 282, kanji: "字", words: [
+            { w: "字", r: "じ", m: "အက္ခရာ" },
+            { w: "漢字", r: "かんじ", m: "ခန်းဂျိစာလုံး" },
+            { w: "活字", r: "かつじ", m: "ပုံနှိပ်စာလုံး" },
+            { w: "習字", r: "しゅうじ", m: "လက်ရေးလှ" }
+          ]},
+          { id: 283, kanji: "文", words: [
+            { w: "文", r: "ぶん", m: "ဝါကျ၊စာကြောင်း" },
+            { w: "文学", r: "ぶんがく", m: "စာပေ" },
+            { w: "文字", r: "もじ", m: "စကားလုံး" },
+            { w: "注文する", r: "ちゅうもんする", m: "အော်ဒါမှာသည်" }
+          ]},
+          { id: 284, kanji: "教", words: [
+            { w: "教える", r: "おしえる", m: "သင်ပေးသည်" },
+            { w: "教室", r: "きょうしつ", m: "စာသင်ခန်း" },
+            { w: "教科書", r: "きょうかしょ", m: "ဖတ်စာအုပ်" },
+            { w: "教会", r: "きょうかい", m: "ဘုရားရှိခိုးကျောင်း" }
+          ]},
+          { id: 285, kanji: "勉", words: [
+            { w: "勉強する", r: "べんきょうする", m: "စာလေ့လာသည်" }
+          ]},
+          { id: 286, kanji: "習", words: [
+            { w: "習う", r: "ならう", m: "သင်ယူသည်" },
+            { w: "練習", r: "れんしゅう", m: "လေ့ကျင့်ခြင်း" },
+            { w: "復習する", r: "ふくしゅうする", m: "ပြန်လည်လေ့ကျင့်သည်" },
+            { w: "習慣", r: "しゅうかん", m: "ဓလေ့ထုံးစံ" }
+          ]},
+          { id: 287, kanji: "英", words: [
+            { w: "英語", r: "えいご", m: "အင်္ဂလိပ်စာ" },
+            { w: "英国", r: "えいこく", m: "အင်္ဂလန်" },
+            { w: "英雄", r: "えいゆう", m: "ဟီးရိုး၊သူရဲကောင်း" }
+          ]},
+          { id: 288, kanji: "考", words: [
+            { w: "考える", r: "かんがえる", m: "စဉ်းစားသည်" },
+            { w: "考古学", r: "こうこがく", m: "ရှေးဟောင်းသုတေသန" },
+            { w: "参考書", r: "さんこうしょ", m: "ကိုးကားစာအုပ်" }
+          ]},
+          { id: 289, kanji: "研", words: [
+            { w: "研究する", r: "けんきゅうする", m: "သုတေသနလုပ်သည်" },
+            { w: "研究者", r: "けんきゅうしゃ", m: "သုတေသနပညာရှင်" }
+          ]},
+          { id: 290, kanji: "究", words: [
+            { w: "研究室", r: "けんきゅうしつ", m: "သုတေသနခန်း" }
+          ]}
+        ]
+      },
+      {
+        lesson: 19,
+        titleJp: "学校-2",
+        titleMm: "ကျောင်းနှင့် စာမေးပွဲ (၂)",
+        range: "291–300",
+        kanjiList: [
+          { id: 291, kanji: "問", words: [
+            { w: "問い", r: "とい", m: "မေးမြန်းချက်" },
+            { w: "問題", r: "もんだい", m: "မေးခွန်း/ပုစ္ဆာ" },
+            { w: "質問する", r: "しつもんする", m: "မေးခွန်းမေးသည်" }
+          ]},
+          { id: 292, kanji: "題", words: [
+            { w: "題名", r: "だいめい", m: "ခေါင်းစဉ်" },
+            { w: "問題", r: "もんだい", m: "မေးခွန်း/ပုစ္ဆာ" },
+            { w: "宿題", r: "しゅくだい", m: "အိမ်စာ" },
+            { w: "話題", r: "わだい", m: "အကြောင်းအရာ/ခေါင်းစဉ်" }
+          ]},
+          { id: 293, kanji: "試", words: [
+            { w: "試合", r: "しあい", m: "ပြိုင်ပွဲ" },
+            { w: "試験", r: "しけん", m: "စာမေးပွဲ" },
+            { w: "入試", r: "にゅうし", m: "ဝင်ခွင့်စာမေးပွဲ" },
+            { w: "試す", r: "ためす", m: "စမ်းသပ်စစ်ဆေးသည်" }
+          ]},
+          { id: 294, kanji: "験", words: [
+            { w: "試験", r: "しけん", m: "စာမေးပွဲ" },
+            { w: "実験", r: "じっけん", m: "လက်တွေ့စမ်းသပ်မှု" },
+            { w: "経験", r: "けいけん", m: "အတွေ့အကြုံ" },
+            { w: "受験する", r: "じゅけんする", m: "စာမေးပွဲဖြေဆိုသည်" }
+          ]},
+          { id: 295, kanji: "質", words: [
+            { w: "質問する", r: "しつもんする", m: "မေးခွန်းမေးသည်" },
+            { w: "品質", r: "ひんしつ", m: "အရည်အသွေး" }
+          ]},
+          { id: 296, kanji: "合", words: [
+            { w: "間に合う", r: "まにあう", m: "အချိန်မီသည်" },
+            { w: "試合", r: "しあい", m: "ပြိုင်ပွဲ" },
+            { w: "場合", r: "ばあい", m: "အခြေအနေ" },
+            { w: "都合がいい", r: "つごうがいい", m: "အဆင်ပြေသည်" }
+          ]},
+          { id: 297, kanji: "答", words: [
+            { w: "答える", r: "こたえる", m: "ဖြေဆိုသည်" },
+            { w: "答え", r: "こたえ", m: "အဖြေ" },
+            { w: "解答", r: "かいとう", m: "အဖြေ" }
+          ]},
+          { id: 298, kanji: "用", words: [
+            { w: "用事", r: "ようじ", m: "ကိစ္စရပ်" },
+            { w: "利用する", r: "りようする", m: "အသုံးပြုသည်" },
+            { w: "子ども用", r: "こどもよう", m: "ကလေးများအတွက်" },
+            { w: "使用禁止", r: "しようきんし", m: "အသုံးမပြုရ" }
+          ]},
+          { id: 299, kanji: "紙", words: [
+            { w: "紙", r: "かみ", m: "စက္ကူ" },
+            { w: "手紙", r: "てがみ", m: "ပေးစာ" },
+            { w: "コピー用紙", r: "コピーようし", m: "ကော်ပီစာရွက်" },
+            { w: "新聞紙", r: "しんぶんし", m: "သတင်းစာစာရွက်" }
+          ]},
+          { id: 300, kanji: "意", words: [
+            { w: "意味", r: "いみ", m: "အဓိပ္ပာယ်" },
+            { w: "注意する", r: "ちゅういする", m: "သတိထားသည်" },
+            { w: "用意する", r: "よういする", m: "ပြင်ဆင်သည်" },
+            { w: "意見", r: "いけん", m: "ထင်မြင်ချက်" }
+          ]}
+        ]
+      },
+      {
+        lesson: 20,
+        titleJp: "動詞-2",
+        titleMm: "ကြိယာများ (၂)",
+        range: "301–310",
+        kanjiList: [
+          { id: 301, kanji: "引", words: [
+            { w: "引く", r: "ひく", m: "ဆွဲသည်" },
+            { w: "引き出し", r: "ひきだし", m: "အံဆွဲ" },
+            { w: "引力", r: "いんりょく", m: "ဆွဲအား" }
+          ]},
+          { id: 302, kanji: "開", words: [
+            { w: "開ける", r: "あける", m: "ဖွင့်သည်" },
+            { w: "開く", r: "ひらく", m: "ဖွင့်သည်" },
+            { w: "開店", r: "かいてん", m: "ဆိုင်ဖွင့်ခြင်း" },
+            { w: "開始する", r: "かいしする", m: "စတင်သည်" }
+          ]},
+          { id: 303, kanji: "閉", words: [
+            { w: "閉める", r: "しめる", m: "ပိတ်သည်" },
+            { w: "閉じる", r: "とじる", m: "ပိတ်သည်" },
+            { w: "閉館する", r: "へいかんする", m: "ပိတ်သည်(ပြတိုက်/စာကြည့်တိုက်)" },
+            { w: "閉会式", r: "へいかいしき", m: "ပိတ်ပွဲ" }
+          ]},
+          { id: 304, kanji: "去", words: [
+            { w: "去年", r: "きょねん", m: "အရင်နှစ်" },
+            { w: "過去", r: "かこ", m: "အတိတ်" },
+            { w: "消去", r: "しょうきょ", m: "ဖျက်ခြင်း" }
+          ]},
+          { id: 305, kanji: "死", words: [
+            { w: "死ぬ", r: "しぬ", m: "သေသည်" },
+            { w: "死者", r: "ししゃ", m: "သေဆုံးသူ" },
+            { w: "急死", r: "きゅうし", m: "ရုတ်တရက်သေဆုံးခြင်း" },
+            { w: "病死", r: "びょうし", m: "နာမကျန်းဖြစ်၍သေဆုံးခြင်း" }
+          ]},
+          { id: 306, kanji: "集", words: [
+            { w: "集める", r: "あつめる", m: "စုဆောင်းသည်" },
+            { w: "集まる", r: "あつまる", m: "စုဝေးသည်" },
+            { w: "文集", r: "ぶんしゅう", m: "စာပေစုစည်းမှု" },
+            { w: "集合する", r: "しゅうごうする", m: "စုဝေးသည်" }
+          ]},
+          { id: 307, kanji: "知", words: [
+            { w: "知る", r: "しる", m: "သိသည်" },
+            { w: "知り合い", r: "しりあい", m: "အသိမိတ်ဆွေ" },
+            { w: "通知", r: "つうち", m: "အသိပေးခြင်း" },
+            { w: "知識", r: "ちしき", m: "ဗဟုသုတ" }
+          ]},
+          { id: 308, kanji: "売", words: [
+            { w: "売る", r: "うる", m: "ရောင်းသည်" },
+            { w: "売店", r: "ばいてん", m: "အရောင်းဆိုင်" },
+            { w: "売り場", r: "うりば", m: "အရောင်းကောင်တာ" },
+            { w: "自動販売機", r: "じどうはんばいき", m: "အလိုအလျောက်ဈေးရောင်းစက်" }
+          ]},
+          { id: 309, kanji: "説", words: [
+            { w: "説明する", r: "せつめいする", m: "ရှင်းပြသည်" },
+            { w: "小説", r: "しょうせつ", m: "ဝတ္ထု" }
+          ]},
+          { id: 310, kanji: "思", words: [
+            { w: "思う", r: "おもう", m: "တွေး/ထင်သည်" },
+            { w: "思い出す", r: "おもいだす", m: "သတိရသည်" },
+            { w: "思い出", r: "おもいで", m: "အမှတ်တရ" },
+            { w: "思想", r: "しそう", m: "အတွေးအမြင်" }
+          ]}
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. BUILD 39 CUMULATIVE SPIRAL REVISION STAGES
+    // Pattern: L1 -> L2 -> (L1-2) -> L3 -> (L1-3) -> L4 -> (L1-4) ... -> (L1-20)
+    // =========================================================================
+    const ROADMAP_STAGES = [];
+    (function buildSpiralRoadmap() {
+      let stepNumber = 1;
+      for (let i = 1; i <= LESSONS_DATA.length; i++) {
+        const lessonObj = LESSONS_DATA[i - 1];
+        // Single Lesson Stage
+        ROADMAP_STAGES.push({
+          step: stepNumber++,
+          id: `lesson-${i}`,
+          type: 'single',
+          lessons: [i],
+          badge: `Lesson ${i}`,
+          titleJp: `第${i}課・${lessonObj.titleJp}`,
+          titleMm: `အခန်း ${i} (${lessonObj.titleMm})`,
+          subtitle: `Kanji #${lessonObj.range} (${lessonObj.kanjiList.length} Kanji)`
+        });
+
+        // Cumulative Review Stage (from Lesson 2 onwards)
+        if (i >= 2) {
+          const lessonRange = Array.from({ length: i }, (_, idx) => idx + 1);
+          const endKanji = 110 + i * 10;
+          ROADMAP_STAGES.push({
+            step: stepNumber++,
+            id: `cum-1-${i}`,
+            type: 'cumulative',
+            lessons: lessonRange,
+            badge: `Review 1–${i}`,
+            titleJp: `復習：第1課〜第${i}課`,
+            titleMm: `အခန်း ၁ မှ ${i} အထိ ပြန်ပေါင်းလေ့ကျင့်ခြင်း`,
+            subtitle: `Kanji #111–${endKanji} (${i * 10} Kanji စုပေါင်း)`
+          });
+        }
+      }
+    })();
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & PERSISTENCE (localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'neko_jp_hub_n4_progress_v1';
+    let appState = {
+      view: 'home', // 'home' | 'stage'
+      activeStageStep: 1,
+      activeTab: 'study', // 'study' | 'quiz' | 'match'
+      studyMode: 'cards', // 'cards' | 'list'
+      hideReading: false,
+      hideMeaning: false,
+      filterLessonInCum: 'all',
+      progress: {} // { [step]: { completed: true, bestScore: 100, stars: 3 } }
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          appState.progress = JSON.parse(saved);
+        }
+      } catch (e) {
+        console.warn('Could not load progress:', e);
+      }
+    }
+
+    function saveProgress(step, scorePercent) {
+      const existing = appState.progress[step] || { completed: false, bestScore: 0, stars: 0 };
+      const stars = scorePercent >= 90 ? 3 : scorePercent >= 75 ? 2 : scorePercent >= 50 ? 1 : existing.stars;
+      const completed = scorePercent >= 60 ? true : existing.completed;
+      appState.progress[step] = {
+        completed,
+        bestScore: Math.max(existing.bestScore, scorePercent),
+        stars: Math.max(existing.stars, stars)
+      };
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.progress));
+      } catch (e) {
+        console.warn('Could not save progress:', e);
+      }
+      updateHeaderProgress();
+    }
+
+    function updateHeaderProgress() {
+      const completedCount = Object.values(appState.progress).filter(p => p.completed).length;
+      const el = document.getElementById('headerProgressText');
+      if (el) {
+        el.textContent = `${completedCount} / ${ROADMAP_STAGES.length} Stages`;
+      }
+    }
+
+    // =========================================================================
+    // 4. AUDIO PRONUNCIATION (Web Speech API ja-JP)
+    // =========================================================================
+    function speakJapanese(text, btnEl = null) {
+      if (!('speechSynthesis' in window)) {
+        showModal('အသံထွက်စနစ် မရရှိပါ', 'သင့် Browser တွင် Japanese Text-to-Speech (အသံထွက်စနစ်) ကို အထောက်အပံ့ မပေးပါ။');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      // Clean tilde or special characters for smooth reading
+      const cleanText = text.replace(/〜/g, '').replace(/・/g, '、');
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      utterance.lang = 'ja-JP';
+      utterance.rate = 0.9;
+
+      if (btnEl) {
+        btnEl.classList.add('scale-110', 'text-amber-500');
+        utterance.onend = () => btnEl.classList.remove('scale-110', 'text-amber-500');
+        utterance.onerror = () => btnEl.classList.remove('scale-110', 'text-amber-500');
+      }
+      window.speechSynthesis.speak(utterance);
+    }
+
+    // =========================================================================
+    // 5. HELPER FUNCTIONS TO EXTRACT KANJI & JUKUGO FOR ANY STAGE
+    // =========================================================================
+    function getStageKanjiList(stage, specificLesson = 'all') {
+      const targetLessons = specificLesson === 'all'
+        ? stage.lessons
+        : [parseInt(specificLesson, 10)];
+
+      const list = [];
+      targetLessons.forEach(lessonNum => {
+        const lObj = LESSONS_DATA[lessonNum - 1];
+        if (lObj) {
+          lObj.kanjiList.forEach(k => {
+            list.push({ ...k, lesson: lessonNum, lessonTitle: lObj.titleJp });
+          });
+        }
+      });
+      return list;
+    }
+
+    function getStageJukugoPool(stage) {
+      const pool = [];
+      stage.lessons.forEach(lessonNum => {
+        const lObj = LESSONS_DATA[lessonNum - 1];
+        if (lObj) {
+          lObj.kanjiList.forEach(k => {
+            k.words.forEach(word => {
+              pool.push({
+                ...word,
+                kanji: k.kanji,
+                kanjiId: k.id,
+                lesson: lessonNum
+              });
+            });
+          });
+        }
+      });
+      return pool;
+    }
+
+    function getNextRecommendedStep() {
+      for (const st of ROADMAP_STAGES) {
+        if (!appState.progress[st.step]?.completed) {
+          return st.step;
+        }
+      }
+      return ROADMAP_STAGES.length;
+    }
+
+    // =========================================================================
+    // 6. NAVIGATION & VIEW ROUTER
+    // =========================================================================
+    function navigateTo(view, step = null, tab = 'study') {
+      appState.view = view;
+      if (step !== null) {
+        appState.activeStageStep = step;
+        appState.filterLessonInCum = 'all';
+      }
+      if (tab) {
+        appState.activeTab = tab;
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      renderApp();
+    }
+
+    function renderApp() {
+      updateHeaderProgress();
+      const container = document.getElementById('appContainer');
+      if (appState.view === 'home') {
+        container.innerHTML = renderHomeView();
+      } else if (appState.view === 'stage') {
+        container.innerHTML = renderStageView();
+        if (appState.activeTab === 'quiz') {
+          initQuizSetup();
+        } else if (appState.activeTab === 'match') {
+          initMatchingGame();
+        }
+      }
+    }
+
+    // =========================================================================
+    // 7. HOME VIEW: NEKO SPIRAL REVISION ROADMAP
+    // =========================================================================
+    function renderHomeView() {
+      const completedCount = Object.values(appState.progress).filter(p => p.completed).length;
+      const percent = Math.round((completedCount / ROADMAP_STAGES.length) * 100);
+      const recommendedStep = getNextRecommendedStep();
+      const recommendedStage = ROADMAP_STAGES[recommendedStep - 1];
+
+      let roadmapHtml = '';
+      ROADMAP_STAGES.forEach((stage, idx) => {
+        const prog = appState.progress[stage.step] || { completed: false, bestScore: 0, stars: 0 };
+        const isRecommended = stage.step === recommendedStep;
+        const isCum = stage.type === 'cumulative';
+
+        // Star icons
+        const starsHtml = [1, 2, 3].map(s => `
+          <svg class="w-3.5 h-3.5 ${s <= prog.stars ? 'text-amber-400 fill-amber-400' : 'text-slate-300'}" viewBox="0 0 20 20" fill="currentColor">
+            <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+          </svg>
+        `).join('');
+
+        roadmapHtml += `
+          <div class="relative flex items-stretch gap-3 sm:gap-5 group">
+            <!-- Vertical Connector Line & Step Node -->
+            <div class="flex flex-col items-center w-10 sm:w-12 shrink-0">
+              <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center font-bold text-xs sm:text-sm border-2 transition-all z-10
+                ${prog.completed
+                  ? 'bg-navy text-white border-navy shadow-md'
+                  : isRecommended
+                    ? 'bg-amber-400 text-navy-deep border-amber-500 shadow-md ring-4 ring-amber-400/25'
+                    : isCum
+                      ? 'bg-navy-soft text-navy border-navy/30'
+                      : 'bg-white text-slate-600 border-slate-300'}">
+                ${prog.completed ? '✓' : stage.step}
+              </div>
+              ${idx < ROADMAP_STAGES.length - 1
+                ? `<div class="w-0.5 flex-1 my-1 ${prog.completed ? 'bg-navy' : 'bg-slate-200'}"></div>`
+                : ''}
+            </div>
+
+            <!-- Stage Card -->
+            <div onclick="navigateTo('stage', ${stage.step}, 'study')"
+              class="flex-1 mb-3.5 rounded-2xl p-4 sm:p-5 border transition-all cursor-pointer
+              ${isCum
+                ? 'bg-gradient-to-r from-navy to-navy-light text-white border-navy shadow-card hover:shadow-hover'
+                : 'bg-white text-ink border-slate-200/90 shadow-card hover:shadow-hover hover:border-navy/40'}
+              ${isRecommended ? 'ring-2 ring-amber-400' : ''}">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 mb-1">
+                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wide uppercase
+                      ${isCum ? 'bg-amber-400 text-navy-deep' : 'bg-navy-soft text-navy'}">
+                      Step ${stage.step} • ${stage.badge}
+                    </span>
+                    ${isRecommended ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500 text-white">Next Recommended</span>` : ''}
+                  </div>
+                  <h3 class="jp-text text-lg sm:text-xl font-bold ${isCum ? 'text-white' : 'text-ink'}">
+                    ${stage.titleJp}
+                  </h3>
+                  <p class="mm-text text-xs sm:text-sm mt-0.5 ${isCum ? 'text-slate-200' : 'text-slate-600'}">
+                    ${stage.titleMm}
+                  </p>
+                </div>
+
+                <div class="flex flex-col items-end gap-1.5">
+                  <div class="flex items-center gap-0.5 bg-black/5 px-2 py-1 rounded-lg">
+                    ${starsHtml}
+                  </div>
+                  <span class="text-[11px] font-medium ${isCum ? 'text-slate-300' : 'text-slate-400'}">
+                    ${stage.subtitle}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Quick Action Pills inside Card -->
+              <div class="mt-3.5 pt-3 border-t ${isCum ? 'border-white/10' : 'border-slate-100'} flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <button onclick="event.stopPropagation(); navigateTo('stage', ${stage.step}, 'study')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer
+                    ${isCum ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-slate-100 hover:bg-slate-200 text-ink'}">
+                    📖 လေ့လာရန်
+                  </button>
+                  <button onclick="event.stopPropagation(); navigateTo('stage', ${stage.step}, 'quiz')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer
+                    ${isCum ? 'bg-amber-400 hover:bg-amber-300 text-navy-deep' : 'bg-navy hover:bg-navy-light text-white'}">
+                    ✍️ Quiz ဖြေမယ်
+                  </button>
+                  <button onclick="event.stopPropagation(); navigateTo('stage', ${stage.step}, 'match')"
+                    class="px-3 py-1.5 rounded-lg text-xs font-semibold transition cursor-pointer
+                    ${isCum ? 'bg-white/15 hover:bg-white/25 text-white' : 'bg-slate-100 hover:bg-slate-200 text-ink'}">
+                    ⚡ တွဲစပ်မယ်
+                  </button>
+                </div>
+                ${prog.bestScore > 0
+                  ? `<span class="text-xs font-bold ${isCum ? 'text-amber-300' : 'text-emerald-600'}">Best: ${prog.bestScore}%</span>`
+                  : `<span class="text-xs ${isCum ? 'text-slate-300' : 'text-slate-400'}">မလေ့ကျင့်ရသေးပါ</span>`}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      return `
+        <!-- Hero / Welcome Banner -->
+        <section class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/80 shadow-soft mb-8 relative overflow-hidden">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 relative z-10">
+            <div class="max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy-soft text-navy text-xs font-bold mb-3">
+                <span>🐾</span>
+                <span>SYP JLC N4 Kanji Curriculum (Kanji 111–310)</span>
+              </div>
+              <h1 class="text-2xl sm:text-3xl font-extrabold text-ink tracking-tight leading-snug">
+                N4 Kanji & 熟語 <span class="text-navy">Spiral Revision Hub</span>
+              </h1>
+              <p class="mm-text text-sm sm:text-base text-slate-600 mt-2 leading-relaxed">
+                အခန်း (၁) မှ (၂၀) အထိ တစ်ခန်းချင်းစီ လေ့လာပြီး နောက်တစ်ခန်းပြီးတိုင်း ရှေ့အခန်းများနှင့် ပြန်ပေါင်းလေ့ကျင့်နိုင်သည့် စနစ်ဖြစ်ပါသည်။ (ဥပမာ- အခန်း ၁ → အခန်း ၂ → အခန်း ၁+၂ ပေါင်း → အခန်း ၃ → အခန်း ၁+၂+၃ ပေါင်း)
+              </p>
+
+              <div class="mt-5 flex flex-wrap items-center gap-3">
+                <button onclick="navigateTo('stage', ${recommendedStage.step}, 'study')"
+                  class="px-5 py-3 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-bold shadow-md hover:shadow-lg transition flex items-center gap-2 cursor-pointer">
+                  <span>ဆက်လက်လေ့ကျင့်မည် (Step ${recommendedStage.step}: ${recommendedStage.badge})</span>
+                  <span>→</span>
+                </button>
+                <button onclick="openSearchModal()"
+                  class="px-4 py-3 rounded-xl bg-cream hover:bg-slate-100 text-ink border border-slate-200 text-sm font-semibold transition cursor-pointer">
+                  🔍 Kanji / 熟語 ရှာမည်
+                </button>
+              </div>
+            </div>
+
+            <!-- Progress Summary Card -->
+            <div class="bg-cream rounded-2xl p-5 border border-slate-200/80 lg:w-72 shrink-0">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">သင်ယူပြီးစီးမှု</span>
+                <span class="text-lg font-extrabold text-navy">${percent}%</span>
+              </div>
+              <div class="w-full h-3 bg-slate-200 rounded-full overflow-hidden mb-3">
+                <div class="h-full bg-navy rounded-full transition-all duration-500" style="width: ${percent}%"></div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 text-center pt-1">
+                <div class="bg-white p-2.5 rounded-xl border border-slate-100">
+                  <div class="text-base font-extrabold text-ink">${completedCount}<span class="text-xs text-slate-400 font-normal">/${ROADMAP_STAGES.length}</span></div>
+                  <div class="text-[11px] text-slate-500">Stages ပြီးစီး</div>
+                </div>
+                <div class="bg-white p-2.5 rounded-xl border border-slate-100">
+                  <div class="text-base font-extrabold text-ink">200</div>
+                  <div class="text-[11px] text-slate-500">N4 Kanji စုစုပေါင်း</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Jump Filter Pills -->
+        <div class="flex items-center justify-between flex-wrap gap-3 mb-5">
+          <h2 class="text-lg sm:text-xl font-bold text-ink flex items-center gap-2">
+            <span>🐾</span>
+            <span>Spiral Revision Roadmap (အဆင့် ၃၉ ဆင့်)</span>
+          </h2>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-slate-600">
+              <span class="w-2.5 h-2.5 rounded-full bg-white border border-slate-400"></span> တစ်ခန်းချင်း
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-navy text-white">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span> ပြန်ပေါင်းလေ့ကျင့်ခန်း
+            </span>
+          </div>
+        </div>
+
+        <!-- Roadmap List -->
+        <div class="max-w-4xl mx-auto">
+          ${roadmapHtml}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. STAGE VIEW: STUDY / QUIZ / MATCHING MODES
+    // =========================================================================
+    function renderStageView() {
+      const stage = ROADMAP_STAGES.find(s => s.step === appState.activeStageStep) || ROADMAP_STAGES[0];
+      const prog = appState.progress[stage.step] || { completed: false, bestScore: 0, stars: 0 };
+      const prevStage = stage.step > 1 ? ROADMAP_STAGES[stage.step - 2] : null;
+      const nextStage = stage.step < ROADMAP_STAGES.length ? ROADMAP_STAGES[stage.step] : null;
+
+      return `
+        <!-- Top Breadcrumb & Prev/Next Stage Switcher -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <button onclick="navigateTo('home')" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-navy transition cursor-pointer">
+            <span>←</span>
+            <span>Roadmap သို့ ပြန်သွားရန်</span>
+          </button>
+
+          <div class="flex items-center gap-2">
+            ${prevStage ? `
+              <button onclick="navigateTo('stage', ${prevStage.step}, '${appState.activeTab}')"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-ink transition cursor-pointer">
+                ← Step ${prevStage.step}
+              </button>` : ''}
+            ${nextStage ? `
+              <button onclick="navigateTo('stage', ${nextStage.step}, '${appState.activeTab}')"
+                class="px-3 py-1.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-xs font-semibold text-ink transition cursor-pointer">
+                Step ${nextStage.step} →
+              </button>` : ''}
+          </div>
+        </div>
+
+        <!-- Stage Banner -->
+        <div class="rounded-3xl p-5 sm:p-7 mb-6 shadow-soft border
+          ${stage.type === 'cumulative' ? 'bg-navy text-white border-navy' : 'bg-white text-ink border-slate-200/90'}">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-3 py-0.5 rounded-full text-xs font-bold uppercase
+                  ${stage.type === 'cumulative' ? 'bg-amber-400 text-navy-deep' : 'bg-navy-soft text-navy'}">
+                  Step ${stage.step} / ${ROADMAP_STAGES.length} • ${stage.badge}
+                </span>
+                ${prog.completed ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500 text-white">✓ ပြီးမြောက်ပြီး (${prog.bestScore}%)</span>` : ''}
+              </div>
+              <h1 class="jp-text text-2xl sm:text-3xl font-extrabold">${stage.titleJp}</h1>
+              <p class="mm-text text-sm sm:text-base mt-1 ${stage.type === 'cumulative' ? 'text-slate-300' : 'text-slate-600'}">
+                ${stage.titleMm} — <span class="font-semibold">${stage.subtitle}</span>
+              </p>
+            </div>
+
+            <!-- Mark Complete Button -->
+            <div class="shrink-0">
+              <button onclick="markStageCompleteManually(${stage.step})"
+                class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center gap-2
+                ${prog.completed
+                  ? (stage.type === 'cumulative' ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30' : 'bg-emerald-50 text-emerald-700 border border-emerald-200')
+                  : (stage.type === 'cumulative' ? 'bg-white text-navy hover:bg-slate-100' : 'bg-navy text-white hover:bg-navy-light')}">
+                <span>${prog.completed ? '✓ လေ့လာပြီးပါပြီ' : '✓ ပြီးစီးကြောင်း မှတ်မည်'}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Mode Tabs -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-3 mt-6 pt-5 border-t ${stage.type === 'cumulative' ? 'border-white/15' : 'border-slate-100'}">
+            <button onclick="switchStageTab('study')"
+              class="py-2.5 sm:py-3 px-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center justify-center gap-1.5
+              ${appState.activeTab === 'study'
+                ? (stage.type === 'cumulative' ? 'bg-amber-400 text-navy-deep shadow-sm' : 'bg-navy text-white shadow-sm')
+                : (stage.type === 'cumulative' ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-cream text-slate-600 hover:bg-slate-100')}">
+              <span>📖</span>
+              <span>လေ့လာရန် (Study)</span>
+            </button>
+
+            <button onclick="switchStageTab('quiz')"
+              class="py-2.5 sm:py-3 px-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center justify-center gap-1.5
+              ${appState.activeTab === 'quiz'
+                ? (stage.type === 'cumulative' ? 'bg-amber-400 text-navy-deep shadow-sm' : 'bg-navy text-white shadow-sm')
+                : (stage.type === 'cumulative' ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-cream text-slate-600 hover:bg-slate-100')}">
+              <span>✍️</span>
+              <span>စာမေးပွဲ (Quiz)</span>
+            </button>
+
+            <button onclick="switchStageTab('match')"
+              class="py-2.5 sm:py-3 px-2 rounded-xl text-xs sm:text-sm font-bold transition cursor-pointer flex items-center justify-center gap-1.5
+              ${appState.activeTab === 'match'
+                ? (stage.type === 'cumulative' ? 'bg-amber-400 text-navy-deep shadow-sm' : 'bg-navy text-white shadow-sm')
+                : (stage.type === 'cumulative' ? 'bg-white/10 text-white hover:bg-white/20' : 'bg-cream text-slate-600 hover:bg-slate-100')}">
+              <span>⚡</span>
+              <span>တွဲစပ် (Match)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mode Content Area -->
+        <div id="stageModeContent">
+          ${appState.activeTab === 'study' ? renderStudyTab(stage) : ''}
+          ${appState.activeTab === 'quiz' ? `<div id="quizContainer"></div>` : ''}
+          ${appState.activeTab === 'match' ? `<div id="matchContainer"></div>` : ''}
+        </div>
+      `;
+    }
+
+    function switchStageTab(tab) {
+      appState.activeTab = tab;
+      renderApp();
+    }
+
+    function markStageCompleteManually(step) {
+      saveProgress(step, 100);
+      renderApp();
+    }
+
+    // =========================================================================
+    // 9. STUDY TAB (CARDS / LIST + HIDE FURIGANA/MEANING + SPEECH)
+    // =========================================================================
+    function renderStudyTab(stage) {
+      const kanjiItems = getStageKanjiList(stage, appState.filterLessonInCum);
+
+      // Lesson filter dropdown for Cumulative stages
+      let lessonFilterHtml = '';
+      if (stage.type === 'cumulative') {
+        const options = stage.lessons.map(l => {
+          const lObj = LESSONS_DATA[l - 1];
+          return `<option value="${l}" ${appState.filterLessonInCum == l ? 'selected' : ''}>Lesson ${l}: ${lObj.titleJp} (${lObj.range})</option>`;
+        }).join('');
+
+        lessonFilterHtml = `
+          <select onchange="appState.filterLessonInCum = this.value; renderApp();"
+            class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm font-semibold text-ink outline-none focus:border-navy cursor-pointer">
+            <option value="all" ${appState.filterLessonInCum === 'all' ? 'selected' : ''}>အခန်းအားလုံး (Lessons 1–${stage.lessons.length})</option>
+            ${options}
+          </select>
+        `;
+      }
+
+      const cardsHtml = kanjiItems.map(item => {
+        const wordsHtml = item.words.map(word => `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-cream/80 hover:bg-navy-soft/70 border border-slate-200/60 transition group">
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-baseline gap-2">
+                <span class="jp-text text-base sm:text-lg font-bold text-ink">${word.w}</span>
+                <span onclick="this.classList.toggle('blur-none'); this.classList.toggle('select-all');"
+                  class="jp-text text-xs sm:text-sm font-medium text-navy bg-white px-2 py-0.5 rounded-md border border-slate-200/80 cursor-pointer transition
+                  ${appState.hideReading ? 'blur-xs select-none' : ''}" title="နှိပ်ပြီးကြည့်ရန်">
+                  ${word.r}
+                </span>
+              </div>
+              <div onclick="this.classList.toggle('blur-none');"
+                class="mm-text text-xs sm:text-sm text-slate-600 mt-1 cursor-pointer transition
+                ${appState.hideMeaning ? 'blur-xs select-none' : ''}" title="နှိပ်ပြီးကြည့်ရန်">
+                ${word.m}
+              </div>
+            </div>
+            <button onclick="speakJapanese('${word.w.replace(/'/g, "\\'")}', this)"
+              class="w-9 h-9 rounded-full bg-white hover:bg-navy hover:text-white text-navy border border-slate-200 flex items-center justify-center shrink-0 shadow-2xs transition cursor-pointer"
+              title="အသံထွက်နားထောင်ရန်">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+            </button>
+          </div>
+        `).join('');
+
+        return `
+          <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/90 shadow-card flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-100">
+                <div class="flex items-center gap-3">
+                  <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-navy text-white flex items-center justify-center jp-text text-3xl sm:text-4xl font-black shadow-sm">
+                    ${item.kanji}
+                  </div>
+                  <div>
+                    <span class="text-xs font-bold text-slate-400">No. ${item.id}</span>
+                    <div class="text-xs font-semibold text-navy bg-navy-soft px-2 py-0.5 rounded-md mt-0.5">
+                      Lesson ${item.lesson} (${item.lessonTitle})
+                    </div>
+                  </div>
+                </div>
+                <button onclick="speakJapanese('${item.words[0]?.w || item.kanji}', this)"
+                  class="px-3 py-1.5 rounded-xl bg-cream hover:bg-slate-200/70 text-xs font-semibold text-ink border border-slate-200 transition cursor-pointer">
+                  🔊 ဖတ်ပြမည်
+                </button>
+              </div>
+              <div class="space-y-2">
+                ${wordsHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      return `
+        <!-- Self-Test Controls Bar -->
+        <div class="bg-white rounded-2xl p-3.5 sm:p-4 border border-slate-200/90 shadow-xs mb-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-2">
+            ${lessonFilterHtml}
+            <button onclick="appState.hideReading = !appState.hideReading; renderApp();"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer
+              ${appState.hideReading ? 'bg-navy text-white border-navy' : 'bg-cream text-ink border-slate-200 hover:bg-slate-100'}">
+              ${appState.hideReading ? '👁️ Hiragana ပြန်ဖော်မည်' : '🙈 Hiragana ဖျောက်ထားမည်'}
+            </button>
+            <button onclick="appState.hideMeaning = !appState.hideMeaning; renderApp();"
+              class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer
+              ${appState.hideMeaning ? 'bg-navy text-white border-navy' : 'bg-cream text-ink border-slate-200 hover:bg-slate-100'}">
+              ${appState.hideMeaning ? '👁️ အဓိပ္ပာယ် ပြန်ဖော်မည်' : '🙈 မြန်မာအဓိပ္ပာယ် ဖျောက်မည်'}
+            </button>
+          </div>
+
+          <div class="text-xs text-slate-500 font-medium">
+            စုစုပေါင်း <span class="font-bold text-navy">${kanjiItems.length}</span> လုံး (ဝါးထားသောစာသားကို နှိပ်၍ စစ်ဆေးနိုင်သည်)
+          </div>
+        </div>
+
+        <!-- Kanji & Jukugo Cards Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          ${cardsHtml}
+        </div>
+
+        <!-- Bottom CTA to Quiz -->
+        <div class="mt-8 bg-navy-soft rounded-2xl p-5 border border-navy/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h4 class="font-bold text-ink text-base">စာလုံးတွေ မှတ်မိပြီလား?</h4>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Quiz ဖြေဆိုပြီး ဒီ Stage ကို အောင်မြင်စွာ ပြီးဆုံးလိုက်ပါ။</p>
+          </div>
+          <button onclick="switchStageTab('quiz')" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-bold shadow-sm transition cursor-pointer">
+            ✍️ Quiz စတင်ဖြေဆိုမည် →
+          </button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 10. MULTIPLE CHOICE QUIZ ENGINE
+    // =========================================================================
+    let quizState = {
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      answered: false,
+      selectedOption: null,
+      wrongAnswers: []
+    };
+
+    function initQuizSetup() {
+      const stage = ROADMAP_STAGES.find(s => s.step === appState.activeStageStep) || ROADMAP_STAGES[0];
+      const pool = getStageJukugoPool(stage);
+      const container = document.getElementById('quizContainer');
+      if (!container) return;
+
+      const defaultCount = stage.type === 'single' ? Math.min(15, pool.length) : 20;
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft max-w-2xl mx-auto text-center animate-pop">
+          <div class="w-16 h-16 rounded-full bg-navy text-white mx-auto flex items-center justify-center text-2xl mb-4 shadow-md">
+            🐾
+          </div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-ink">
+            ${stage.titleJp} — 熟語 & Kanji Quiz
+          </h2>
+          <p class="mm-text text-sm text-slate-600 mt-1.5">
+            စုစုပေါင်း စကားလုံး (熟語) <span class="font-bold text-navy">${pool.length}</span> လုံးထဲမှ ကျပန်းမေးခွန်းများ ထုတ်ပေးပါမည်။
+          </p>
+
+          <div class="mt-6 text-left bg-cream p-4 sm:p-5 rounded-2xl border border-slate-200/80 space-y-4">
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">မေးခွန်းအမျိုးအစား (Quiz Type)</label>
+              <select id="quizTypeSelect" class="w-full p-3 rounded-xl bg-white border border-slate-200 text-sm font-semibold text-ink outline-none focus:border-navy">
+                <option value="mixed">စုံလင်မေးခွန်း (Kanji → Hiragana & မြန်မာအဓိပ္ပာယ်)</option>
+                <option value="reading">Kanji / 熟語 → Hiragana အသံထွက် ရွေးရန်</option>
+                <option value="meaning">Kanji / 熟語 → မြန်မာအဓိပ္ပာယ် ရွေးရန်</option>
+                <option value="reverse">မြန်မာအဓိပ္ပာယ် → Kanji / 熟語 ရွေးရန်</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">မေးခွန်းအရေအတွက် (Question Count)</label>
+              <div class="grid grid-cols-4 gap-2">
+                ${[10, 20, 30, pool.length].map((cnt, idx) => {
+                  const label = idx === 3 ? `All (${pool.length})` : `${cnt} ပုဒ်`;
+                  const actualCnt = Math.min(cnt, pool.length);
+                  return `
+                    <button type="button" onclick="startQuiz(${actualCnt})"
+                      class="py-3 px-2 rounded-xl font-bold text-xs sm:text-sm border transition cursor-pointer
+                      ${cnt === defaultCount ? 'bg-navy text-white border-navy shadow-sm' : 'bg-white hover:bg-navy-soft text-ink border-slate-200'}">
+                      ${label}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function shuffleArray(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz(count) {
+      const stage = ROADMAP_STAGES.find(s => s.step === appState.activeStageStep) || ROADMAP_STAGES[0];
+      const pool = getStageJukugoPool(stage);
+      const allPool = LESSONS_DATA.flatMap(l => l.kanjiList.flatMap(k => k.words));
+      const quizType = document.getElementById('quizTypeSelect')?.value || 'mixed';
+
+      // Ensure balanced sampling across lessons if cumulative
+      let selectedWords = [];
+      if (stage.type === 'cumulative' && count < pool.length) {
+        const byLesson = {};
+        stage.lessons.forEach(l => byLesson[l] = shuffleArray(pool.filter(p => p.lesson === l)));
+        let idx = 0;
+        while (selectedWords.length < count) {
+          const lNum = stage.lessons[idx % stage.lessons.length];
+          if (byLesson[lNum].length > 0) {
+            selectedWords.push(byLesson[lNum].pop());
+          }
+          idx++;
+        }
+        selectedWords = shuffleArray(selectedWords);
+      } else {
+        selectedWords = shuffleArray(pool).slice(0, count);
+      }
+
+      const questions = selectedWords.map(item => {
+        const mode = quizType === 'mixed'
+          ? ['reading', 'meaning', 'reverse'][Math.floor(Math.random() * 3)]
+          : quizType;
+
+        let promptMain = '';
+        let promptSub = '';
+        let correctAnswer = '';
+        let distractors = [];
+
+        if (mode === 'reading') {
+          promptMain = item.w;
+          promptSub = 'မှန်ကန်သော Hiragana အသံထွက်ကို ရွေးချယ်ပါ';
+          correctAnswer = item.r;
+          distractors = shuffleArray(allPool.filter(x => x.r !== item.r && x.w !== item.w))
+            .map(x => x.r);
+        } else if (mode === 'meaning') {
+          promptMain = item.w;
+          promptSub = `(${item.r}) ၏ မြန်မာအဓိပ္ပာယ်ကို ရွေးချယ်ပါ`;
+          correctAnswer = item.m;
+          distractors = shuffleArray(allPool.filter(x => x.m !== item.m))
+            .map(x => x.m);
+        } else {
+          promptMain = item.m;
+          promptSub = 'သက်ဆိုင်ရာ ဂျပန်စာလုံး (Kanji / 熟語) ကို ရွေးချယ်ပါ';
+          correctAnswer = item.w;
+          distractors = shuffleArray(allPool.filter(x => x.w !== item.w))
+            .map(x => x.w);
+        }
+
+        const uniqueDistractors = [...new Set(distractors)].slice(0, 3);
+        const options = shuffleArray([correctAnswer, ...uniqueDistractors]);
+
+        return {
+          item,
+          mode,
+          promptMain,
+          promptSub,
+          correctAnswer,
+          options
+        };
+      });
+
+      quizState = {
+        questions,
+        currentIndex: 0,
+        score: 0,
+        answered: false,
+        selectedOption: null,
+        wrongAnswers: []
+      };
+
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const container = document.getElementById('quizContainer');
+      if (!container) return;
+
+      const q = quizState.questions[quizState.currentIndex];
+      const total = quizState.questions.length;
+      const progressPct = Math.round(((quizState.currentIndex) / total) * 100);
+
+      const optionsHtml = q.options.map((opt, idx) => {
+        let btnClass = 'bg-white hover:bg-navy-soft/60 border-slate-200 text-ink';
+        let badgeHtml = `<span class="w-7 h-7 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold flex items-center justify-center shrink-0">${['A', 'B', 'C', 'D'][idx]}</span>`;
+
+        if (quizState.answered) {
+          if (opt === q.correctAnswer) {
+            btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-900 ring-2 ring-emerald-500/20';
+            badgeHtml = `<span class="w-7 h-7 rounded-lg bg-emerald-500 text-white text-xs font-bold flex items-center justify-center shrink-0">✓</span>`;
+          } else if (opt === quizState.selectedOption) {
+            btnClass = 'bg-rose-50 border-rose-500 text-rose-900';
+            badgeHtml = `<span class="w-7 h-7 rounded-lg bg-rose-500 text-white text-xs font-bold flex items-center justify-center shrink-0">✕</span>`;
+          } else {
+            btnClass = 'bg-white/60 border-slate-200 text-slate-400 opacity-70';
+          }
+        }
+
+        return `
+          <button onclick="selectQuizOption(${idx})" ${quizState.answered ? 'disabled' : ''}
+            class="w-full p-3.5 sm:p-4 rounded-2xl border-2 text-left flex items-center gap-3 transition cursor-pointer ${btnClass}">
+            ${badgeHtml}
+            <span class="${q.mode === 'meaning' ? 'mm-text text-sm sm:text-base' : 'jp-text text-base sm:text-lg'} font-bold flex-1">
+              ${opt}
+            </span>
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-8 border border-slate-200/90 shadow-soft max-w-2xl mx-auto animate-pop">
+          <!-- Top Bar -->
+          <div class="flex items-center justify-between text-xs font-bold text-slate-500 mb-2">
+            <span>မေးခွန်း ${quizState.currentIndex + 1} / ${total}</span>
+            <span class="text-navy">ရမှတ်: ${quizState.score}</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
+            <div class="h-full bg-navy transition-all duration-300" style="width: ${progressPct}%"></div>
+          </div>
+
+          <!-- Question Prompt -->
+          <div class="text-center py-4 sm:py-6 px-3 bg-cream rounded-2xl border border-slate-200/70 mb-6 relative">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white border border-slate-200 text-[11px] font-bold text-slate-500 mb-2">
+              Lesson ${q.item.lesson} • Kanji #${q.item.kanjiId} (${q.item.kanji})
+            </span>
+            <div class="${q.mode === 'reverse' ? 'mm-text text-xl sm:text-2xl' : 'jp-text text-3xl sm:text-4xl'} font-black text-ink my-2">
+              ${q.promptMain}
+            </div>
+            <p class="mm-text text-xs sm:text-sm text-slate-500">${q.promptSub}</p>
+
+            ${q.mode !== 'reverse' ? `
+              <button onclick="speakJapanese('${q.item.w.replace(/'/g, "\\'")}', this)"
+                class="mt-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white hover:bg-navy hover:text-white text-navy border border-slate-200 text-xs font-semibold transition cursor-pointer">
+                <span>🔊 အသံနားထောင်ရန်</span>
+              </button>
+            ` : ''}
+          </div>
+
+          <!-- Options -->
+          <div class="space-y-3">
+            ${optionsHtml}
+          </div>
+
+          <!-- Feedback & Next Button -->
+          ${quizState.answered ? `
+            <div class="mt-6 pt-5 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4 animate-pop">
+              <div class="text-center sm:text-left">
+                <div class="text-sm font-extrabold ${quizState.selectedOption === q.correctAnswer ? 'text-emerald-600' : 'text-rose-600'}">
+                  ${quizState.selectedOption === q.correctAnswer ? '🎉 မှန်ကန်ပါတယ်!' : '💡 ပြန်လည်မှတ်သားပါ'}
+                </div>
+                <div class="text-xs text-slate-600 mt-0.5">
+                  <span class="jp-text font-bold text-ink">${q.item.w}</span> (${q.item.r}) — ${q.item.m}
+                </div>
+              </div>
+              <button onclick="nextQuizQuestion()"
+                class="w-full sm:w-auto px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                ${quizState.currentIndex + 1 < total ? 'နောက်တစ်ပုဒ် →' : 'ရလဒ်ကြည့်မည် 🏆'}
+              </button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function selectQuizOption(idx) {
+      if (quizState.answered) return;
+      const q = quizState.questions[quizState.currentIndex];
+      const chosen = q.options[idx];
+      quizState.answered = true;
+      quizState.selectedOption = chosen;
+
+      if (chosen === q.correctAnswer) {
+        quizState.score++;
+        speakJapanese(q.item.w);
+      } else {
+        quizState.wrongAnswers.push(q);
+      }
+      renderQuizQuestion();
+    }
+
+    function nextQuizQuestion() {
+      if (quizState.currentIndex + 1 < quizState.questions.length) {
+        quizState.currentIndex++;
+        quizState.answered = false;
+        quizState.selectedOption = null;
+        renderQuizQuestion();
+      } else {
+        renderQuizResult();
+      }
+    }
+
+    function renderQuizResult() {
+      const container = document.getElementById('quizContainer');
+      if (!container) return;
+
+      const stage = ROADMAP_STAGES.find(s => s.step === appState.activeStageStep) || ROADMAP_STAGES[0];
+      const total = quizState.questions.length;
+      const pct = Math.round((quizState.score / total) * 100);
+      saveProgress(stage.step, pct);
+
+      const nextStage = stage.step < ROADMAP_STAGES.length ? ROADMAP_STAGES[stage.step] : null;
+
+      const wrongHtml = quizState.wrongAnswers.length > 0 ? `
+        <div class="mt-6 text-left bg-rose-50/60 border border-rose-200/80 rounded-2xl p-4">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-rose-700 mb-3">ပြန်လည်လေ့ကျင့်ရန် စကားလုံးများ (${quizState.wrongAnswers.length})</h4>
+          <div class="space-y-2 max-h-48 overflow-y-auto pr-1">
+            ${quizState.wrongAnswers.map(w => `
+              <div class="bg-white p-2.5 rounded-xl border border-rose-100 flex items-center justify-between gap-2 text-xs">
+                <div>
+                  <span class="jp-text font-bold text-sm text-ink">${w.item.w}</span>
+                  <span class="jp-text text-navy ml-1.5">(${w.item.r})</span>
+                  <div class="mm-text text-slate-600 mt-0.5">${w.item.m}</div>
+                </div>
+                <button onclick="speakJapanese('${w.item.w.replace(/'/g, "\\'")}', this)" class="p-2 rounded-lg bg-slate-100 hover:bg-navy hover:text-white text-navy cursor-pointer">🔊</button>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft max-w-2xl mx-auto text-center animate-pop">
+          <div class="text-4xl mb-2">${pct >= 80 ? '🏆' : pct >= 60 ? '🎉' : '📚'}</div>
+          <h2 class="text-2xl font-extrabold text-ink">
+            ${pct >= 60 ? 'ဂုဏ်ယူပါတယ်! Stage အောင်မြင်ပါပြီ' : 'ထပ်မံကြိုးစားကြည့်ရအောင်!'}
+          </h2>
+          <p class="text-sm text-slate-500 mt-1">${stage.titleJp} (${stage.badge})</p>
+
+          <div class="my-6 inline-flex items-baseline gap-2 bg-cream px-8 py-4 rounded-2xl border border-slate-200">
+            <span class="text-4xl font-black text-navy">${pct}%</span>
+            <span class="text-sm font-semibold text-slate-500">(${quizState.score} / ${total} မှန်)</span>
+          </div>
+
+          ${wrongHtml}
+
+          <div class="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <button onclick="initQuizSetup()" class="px-5 py-3 rounded-xl bg-cream hover:bg-slate-200 text-ink border border-slate-200 text-sm font-bold transition cursor-pointer">
+              🔄 ထပ်မံဖြေဆိုမည်
+            </button>
+            ${nextStage ? `
+              <button onclick="navigateTo('stage', ${nextStage.step}, 'study')" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-bold shadow-md transition cursor-pointer">
+                နောက်တစ်ဆင့်: ${nextStage.badge} →
+              </button>
+            ` : `
+              <button onclick="navigateTo('home')" class="px-6 py-3 rounded-xl bg-navy text-white text-sm font-bold shadow-md transition cursor-pointer">
+                Roadmap သို့ ပြန်သွားမည်
+              </button>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 11. SPEED MATCHING DRILL GAME
+    // =========================================================================
+    let matchState = {
+      pairs: [],
+      leftItems: [],
+      rightItems: [],
+      selectedLeft: null,
+      selectedRight: null,
+      matchedIds: new Set(),
+      mistakes: 0,
+      startTime: 0
+    };
+
+    function initMatchingGame() {
+      const stage = ROADMAP_STAGES.find(s => s.step === appState.activeStageStep) || ROADMAP_STAGES[0];
+      const pool = getStageJukugoPool(stage);
+      const selected = shuffleArray(pool).slice(0, Math.min(6, pool.length));
+
+      const pairs = selected.map((item, idx) => ({
+        uid: `pair-${idx}`,
+        w: item.w,
+        r: item.r,
+        m: item.m
+      }));
+
+      matchState = {
+        pairs,
+        leftItems: shuffleArray(pairs.map(p => ({ uid: p.uid, text: p.w }))),
+        rightItems: shuffleArray(pairs.map(p => ({ uid: p.uid, text: `${p.r} • ${p.m}` }))),
+        selectedLeft: null,
+        selectedRight: null,
+        matchedIds: new Set(),
+        mistakes: 0,
+        startTime: Date.now()
+      };
+
+      renderMatchingBoard();
+    }
+
+    function renderMatchingBoard() {
+      const container = document.getElementById('matchContainer');
+      if (!container) return;
+
+      const isComplete = matchState.matchedIds.size === matchState.pairs.length;
+      if (isComplete) {
+        const seconds = ((Date.now() - matchState.startTime) / 1000).toFixed(1);
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-soft max-w-xl mx-auto text-center animate-pop">
+            <div class="text-4xl mb-3">⚡🐾</div>
+            <h3 class="text-2xl font-extrabold text-ink">အားလုံး တွဲစပ်ပြီးပါပြီ!</h3>
+            <p class="text-sm text-slate-600 mt-2">
+              ကြာချိန်: <span class="font-bold text-navy">${seconds} စက္ကန့်</span> • အမှား: <span class="font-bold text-rose-600">${matchState.mistakes} ကြိမ်</span>
+            </p>
+            <div class="mt-6 flex justify-center gap-3">
+              <button onclick="initMatchingGame()" class="px-6 py-3 rounded-xl bg-navy hover:bg-navy-light text-white text-sm font-bold shadow-sm transition cursor-pointer">
+                🔄 နောက်တစ်ကြိမ် ကစားမည်
+              </button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const leftHtml = matchState.leftItems.map(item => {
+        const matched = matchState.matchedIds.has(item.uid);
+        const selected = matchState.selectedLeft === item.uid;
+        return `
+          <button onclick="selectMatchSide('left', '${item.uid}')" ${matched ? 'disabled' : ''}
+            class="w-full p-3.5 sm:p-4 rounded-2xl border-2 jp-text text-lg sm:text-xl font-bold transition cursor-pointer text-center
+            ${matched
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-600 opacity-45 cursor-default'
+              : selected
+                ? 'bg-navy text-white border-navy shadow-md scale-[1.02]'
+                : 'bg-white hover:bg-navy-soft/60 text-ink border-slate-200'}">
+            ${item.text}
+          </button>
+        `;
+      }).join('');
+
+      const rightHtml = matchState.rightItems.map(item => {
+        const matched = matchState.matchedIds.has(item.uid);
+        const selected = matchState.selectedRight === item.uid;
+        return `
+          <button onclick="selectMatchSide('right', '${item.uid}')" ${matched ? 'disabled' : ''}
+            class="w-full p-3.5 sm:p-4 rounded-2xl border-2 text-xs sm:text-sm font-semibold transition cursor-pointer text-left
+            ${matched
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-600 opacity-45 cursor-default'
+              : selected
+                ? 'bg-amber-400 text-navy-deep border-amber-500 shadow-md scale-[1.02]'
+                : 'bg-white hover:bg-navy-soft/60 text-ink border-slate-200'}">
+            ${item.text}
+          </button>
+        `;
+      }).join('');
+
+      container.innerHTML = `
+        <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200/90 shadow-soft max-w-4xl mx-auto">
+          <div class="flex items-center justify-between mb-5">
+            <div>
+              <h3 class="text-base sm:text-lg font-extrabold text-ink">⚡ 熟語 & အဓိပ္ပာယ် အမြန်တွဲစပ်ပါ</h3>
+              <p class="text-xs text-slate-500">ဘယ်ဘက်မှ Kanji စကားလုံးနှင့် ညာဘက်မှ အသံထွက်/အဓိပ္ပာယ်ကို တွဲပေးပါ</p>
+            </div>
+            <button onclick="initMatchingGame()" class="px-3 py-1.5 rounded-xl bg-cream hover:bg-slate-200 text-xs font-bold text-ink border border-slate-200 cursor-pointer">
+              🔄 စကားလုံးအသစ်
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 sm:gap-5">
+            <div class="space-y-2.5">${leftHtml}</div>
+            <div class="space-y-2.5">${rightHtml}</div>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectMatchSide(side, uid) {
+      if (matchState.matchedIds.has(uid)) return;
+
+      if (side === 'left') {
+        matchState.selectedLeft = matchState.selectedLeft === uid ? null : uid;
+        const pairObj = matchState.pairs.find(p => p.uid === uid);
+        if (pairObj) speakJapanese(pairObj.w);
+      } else {
+        matchState.selectedRight = matchState.selectedRight === uid ? null : uid;
+      }
+
+      if (matchState.selectedLeft && matchState.selectedRight) {
+        if (matchState.selectedLeft === matchState.selectedRight) {
+          matchState.matchedIds.add(matchState.selectedLeft);
+        } else {
+          matchState.mistakes++;
+        }
+        matchState.selectedLeft = null;
+        matchState.selectedRight = null;
+      }
+
+      renderMatchingBoard();
+    }
+
+    // =========================================================================
+    // 12. GLOBAL SEARCH ACROSS ALL 20 LESSONS
+    // =========================================================================
+    function openSearchModal() {
+      const modal = document.getElementById('searchModal');
+      modal.classList.remove('hidden');
+      const input = document.getElementById('globalSearchInput');
+      input.value = '';
+      handleGlobalSearch('');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeSearchModal() {
+      document.getElementById('searchModal').classList.add('hidden');
+    }
+
+    function handleGlobalSearch(query) {
+      const listEl = document.getElementById('searchResultsList');
+      const q = query.trim().toLowerCase();
+
+      if (!q) {
+        listEl.innerHTML = `
+          <div class="text-center py-8 text-slate-400 text-sm">
+            Kanji (ဥပမာ- 住), Hiragana (ဥပမာ- じゅうしょ) သို့မဟုတ် မြန်မာစာ (ဥပမာ- လိပ်စာ) ရိုက်ထည့်ရှာဖွေပါ။
+          </div>`;
+        return;
+      }
+
+      const results = [];
+      LESSONS_DATA.forEach(lesson => {
+        lesson.kanjiList.forEach(k => {
+          const kanjiMatch = k.kanji.includes(q) || String(k.id) === q;
+          const matchingWords = k.words.filter(w =>
+            w.w.toLowerCase().includes(q) ||
+            w.r.toLowerCase().includes(q) ||
+            w.m.toLowerCase().includes(q)
+          );
+
+          if (kanjiMatch || matchingWords.length > 0) {
+            results.push({
+              lesson: lesson.lesson,
+              lessonTitle: lesson.titleJp,
+              kanji: k.kanji,
+              id: k.id,
+              words: kanjiMatch ? k.words : matchingWords
+            });
+          }
+        });
+      });
+
+      if (results.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm">"${query}" နှင့် ကိုက်ညီသော စာလုံး မတွေ့ပါ။</div>`;
+        return;
+      }
+
+      listEl.innerHTML = results.slice(0, 30).map(res => {
+        const targetStep = ROADMAP_STAGES.find(s => s.type === 'single' && s.lessons[0] === res.lesson)?.step || 1;
+        return `
+          <div class="bg-white p-3.5 rounded-xl border border-slate-200/90 shadow-2xs">
+            <div class="flex items-center justify-between mb-2">
+              <div class="flex items-center gap-2">
+                <span class="w-8 h-8 rounded-lg bg-navy text-white jp-text font-bold flex items-center justify-center text-lg">${res.kanji}</span>
+                <span class="text-xs font-bold text-slate-500">No.${res.id} • Lesson ${res.lesson} (${res.lessonTitle})</span>
+              </div>
+              <button onclick="closeSearchModal(); navigateTo('stage', ${targetStep}, 'study');"
+                class="text-xs font-bold text-navy hover:underline cursor-pointer">
+                အခန်းသို့သွားရန် →
+              </button>
+            </div>
+            <div class="space-y-1.5 pl-10">
+              ${res.words.map(w => `
+                <div class="flex items-center justify-between text-xs sm:text-sm bg-cream px-2.5 py-1.5 rounded-lg">
+                  <div>
+                    <span class="jp-text font-bold text-ink">${w.w}</span>
+                    <span class="jp-text text-navy ml-1.5">(${w.r})</span>
+                    <span class="mm-text text-slate-600 ml-2">— ${w.m}</span>
+                  </div>
+                  <button onclick="speakJapanese('${w.w.replace(/'/g, "\\'")}', this)" class="text-navy hover:text-amber-500 cursor-pointer">🔊</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 13. CUSTOM MODAL HELPERS (NO window.alert / window.confirm)
+    // =========================================================================
+    function showModal(title, body, actionsHtml = null) {
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      document.getElementById('modalActions').innerHTML = actionsHtml || `
+        <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-navy text-white text-sm font-bold cursor-pointer">အိုကေ</button>
+      `;
+      document.getElementById('customModal').classList.remove('hidden');
+    }
+
+    function closeCustomModal() {
+      document.getElementById('customModal').classList.add('hidden');
+    }
+
+    function resetProgressModal() {
+      showModal(
+        'သင်ယူမှုမှတ်တမ်း အားလုံးဖျက်မည်လား?',
+        'ပြီးမြောက်ထားသော အဆင့် (Stages) နှင့် ရမှတ်မှတ်တမ်း အားလုံး အစမှ ပြန်စပါမည်။',
+        `
+          <button onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-ink text-sm font-semibold cursor-pointer">မလုပ်တော့ပါ</button>
+          <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold cursor-pointer">အားလုံးဖျက်မည်</button>
+        `
+      );
+    }
+
+    function confirmResetProgress() {
+      appState.progress = {};
+      localStorage.removeItem(STORAGE_KEY);
+      closeCustomModal();
+      navigateTo('home');
+    }
+
+    // Close modals on backdrop click
+    document.getElementById('searchModal').addEventListener('click', (e) => {
+      if (e.target.id === 'searchModal') closeSearchModal();
+    });
+    document.getElementById('customModal').addEventListener('click', (e) => {
+      if (e.target.id === 'customModal') closeCustomModal();
+    });
+
+    // Initialize Application
+    loadProgress();
+    renderApp();
+  </script>
+</body>
+</html>

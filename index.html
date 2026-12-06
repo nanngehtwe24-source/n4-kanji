@@ -13,6 +13,7 @@
     :root {
       --bg-ground: #F7F5F0;
       --surface-card: #FFFFFF;
+      --surface-subtle: #FAF9F6;
       --surface-muted: #F2EFE9;
       --border-soft: #E6E2D8;
       --ink-navy: #182338;
@@ -48,7 +49,7 @@
     .card-inner {
       position: relative;
       transform-style: preserve-3d;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .card-inner.is-flipped {
@@ -64,7 +65,6 @@
       transform: rotateY(180deg);
     }
 
-    /* Hide scrollbar while keeping smooth horizontal swipe */
     .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
@@ -76,188 +76,190 @@
 </head>
 <body class="min-h-screen antialiased selection:bg-[#182338] selection:text-white">
   <div id="app" class="max-w-xl mx-auto px-3.5 sm:px-5 py-4 sm:py-6">
-    <!-- Top Header Bar -->
-    <header class="flex items-center justify-between gap-3 mb-4">
-      <div class="flex items-center gap-3 min-w-0">
-        <div class="w-11 h-11 rounded-full bg-[#182338] text-white flex items-center justify-center shrink-0" aria-hidden="true">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-            <circle cx="7.2" cy="8.1" r="2.1" />
-            <circle cx="12" cy="6.5" r="2.2" />
-            <circle cx="16.8" cy="8.1" r="2.1" />
-            <circle cx="5.3" cy="12.3" r="1.8" />
-            <path d="M12 11.4c-2.85 0-5 2.05-5 4.45 0 1.65 1.3 2.85 2.85 2.85 1.05 0 1.65-.45 2.15-.45.5 0 1.1.45 2.15.45C15.7 19.3 17 18.1 17 16.45c0-2.4-2.15-4.45-5-4.45z" />
-          </svg>
+    <!-- Header: Brand logo/title + compact scope selector + Reset -->
+    <header class="bg-white rounded-2xl border border-[#E6E2D8] px-4 py-3 mb-3.5 shadow-[0_1px_2px_rgba(24,35,56,0.03)]">
+      <div class="flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-full bg-[#182338] text-white flex items-center justify-center shrink-0" aria-hidden="true">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <circle cx="7.2" cy="8.1" r="2.1" />
+              <circle cx="12" cy="6.5" r="2.2" />
+              <circle cx="16.8" cy="8.1" r="2.1" />
+              <circle cx="5.3" cy="12.3" r="1.8" />
+              <path d="M12 11.4c-2.85 0-5 2.05-5 4.45 0 1.65 1.3 2.85 2.85 2.85 1.05 0 1.65-.45 2.15-.45.5 0 1.1.45 2.15.45C15.7 19.3 17 18.1 17 16.45c0-2.4-2.15-4.45-5-4.45z" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <h1 class="text-base font-bold tracking-tight text-[#182338] leading-tight truncate">
+              Neko Japanese Hub
+            </h1>
+            <p class="text-xs text-[#5C667A] mm-font truncate">
+              N4 Kanji &amp; 熟語 • No. 111–310 (Ch. 1–20)
+            </p>
+          </div>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-base sm:text-[17px] font-bold tracking-tight text-[#182338] leading-snug truncate">
-            Neko Japanese Hub
-          </h1>
-          <p class="text-xs text-[#5C667A] mm-font truncate">
-            N4 Kanji &amp; 熟語 Flashcards • ၂၀ ခန်း (No. 111 – 310)
-          </p>
-        </div>
+
+        <button
+          id="resetBtn"
+          type="button"
+          class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#FAF9F6] text-[#182338] border border-[#E6E2D8] hover:bg-[#F2EFE9] active:scale-[0.98] transition shrink-0 cursor-pointer"
+        >
+          Reset
+        </button>
       </div>
 
-      <button
-        id="resetBtn"
-        type="button"
-        class="px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-xl bg-white text-[#182338] border border-[#E6E2D8] hover:bg-[#F2EFE9] active:scale-[0.98] transition shrink-0 cursor-pointer"
-      >
-        Reset
-      </button>
+      <!-- Compact Deck Scope Pills -->
+      <div class="mt-2.5 pt-2.5 border-t border-[#F2EFE9] flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+        <div id="scopeGroup" class="flex items-center gap-1.5" role="group" aria-label="Deck Scope">
+          <button data-scope="all" type="button" class="scope-pill px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 cursor-pointer">
+            All (Kanji + 熟語)
+          </button>
+          <button data-scope="kanji" type="button" class="scope-pill px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 cursor-pointer">
+            Kanji Only
+          </button>
+          <button data-scope="jukugo" type="button" class="scope-pill px-3 py-1 rounded-full text-xs font-semibold transition shrink-0 cursor-pointer">
+            熟語 Only
+          </button>
+        </div>
+        <span id="activeRangeTag" class="text-[11px] font-semibold text-[#9E7914] bg-[#FCF8EC] border border-[#EAD79C] px-2.5 py-0.5 rounded-full shrink-0">
+          Ch. 1 • 111–120
+        </span>
+      </div>
     </header>
 
-    <!-- Chapters & Cumulative Decks Card -->
-    <section class="bg-white rounded-2xl border border-[#E6E2D8] p-4 mb-3.5 shadow-[0_1px_2px_rgba(24,35,56,0.03)]" aria-label="Chapters and Cumulative Decks">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <span class="text-[11px] font-semibold uppercase tracking-wider text-[#5C667A]">
-          CHAPTERS &amp; CUMULATIVE DECKS
+    <!-- Top Control Bar -->
+    <section class="bg-white rounded-2xl border border-[#E6E2D8] p-4 mb-3.5 shadow-[0_1px_2px_rgba(24,35,56,0.03)] space-y-3" aria-label="Deck Controls">
+      <!-- Lesson Selector (Ch. 1 - Ch. 20) -->
+      <div>
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#5C667A] mb-2">
+          CHAPTERS (CH. 1 – CH. 20)
         </span>
-        <span id="activeDeckSummaryPill" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FCF8EC] text-[#9E7914] border border-[#EAD79C]">
-          L1 • No. 111–120
-        </span>
+        <div id="chapterButtonsRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
       </div>
 
-      <!-- Single Lessons L1 - L20 -->
-      <div id="lessonButtonsRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2.5"></div>
-
-      <!-- Cumulative Decks -->
-      <div id="cumulativeButtonsRow" class="flex items-center gap-2 overflow-x-auto no-scrollbar pt-0.5 pb-3"></div>
+      <!-- Cumulative Ranges (1+2, 1-3 ... 1-20) -->
+      <div>
+        <span class="block text-[11px] font-semibold uppercase tracking-wider text-[#5C667A] mb-2">
+          CUMULATIVE DECKS
+        </span>
+        <div id="cumulativeButtonsRow" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+      </div>
 
       <!-- Next Step Bar -->
-      <div class="pt-3 border-t border-[#F2EFE9] flex items-center justify-between gap-3">
-        <p id="nextStepText" class="text-xs sm:text-sm text-[#5C667A] mm-font truncate">
-          Next step: L2 (No. 121–130)
+      <div class="pt-2.5 border-t border-[#F2EFE9] flex items-center justify-between gap-2.5">
+        <p id="nextStepLabel" class="text-xs text-[#5C667A] mm-font truncate">
+          Next step: Ch. 2 (No. 121–130)
         </p>
         <button
           id="nextStepBtn"
           type="button"
-          class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#182338] text-white hover:bg-[#243452] active:scale-[0.98] transition shrink-0 cursor-pointer"
+          class="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#182338] text-white hover:bg-[#243452] active:scale-[0.98] transition shrink-0 cursor-pointer"
         >
           Next Step →
         </button>
       </div>
 
-      <!-- Per-Lesson Random Quick-Picker (L1 - L20) -->
-      <div class="mt-3 pt-3 border-t border-[#F2EFE9]">
-        <div class="flex items-center justify-between gap-2 mb-2">
-          <span class="text-[11px] font-semibold uppercase tracking-wider text-[#5C667A] mm-font">
-            RANDOM BY LESSON (L1 – L20)
-          </span>
-          <span id="lastRandomTag" class="hidden text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-[#FCF8EC] text-[#9E7914] border border-[#EAD79C]"></span>
-        </div>
-        <div id="perLessonRandomRow" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
-      </div>
-    </section>
-
-    <!-- Search, Quiz Mode, Shuffle & Status Filter Card -->
-    <section class="bg-white rounded-2xl border border-[#E6E2D8] p-4 mb-3.5 shadow-[0_1px_2px_rgba(24,35,56,0.03)] space-y-3" aria-label="Search, Quiz Mode and Mastery Filters">
       <!-- Search Input -->
       <div class="relative">
         <input
           id="searchInput"
           type="text"
           autocomplete="off"
-          placeholder="Search by No., Kanji, 熟語, reading, or Myanmar meaning"
-          class="w-full px-3.5 py-2.5 pr-9 text-xs sm:text-sm rounded-xl bg-[#FAF9F6] border border-[#E6E2D8] text-[#182338] placeholder-[#7C8598] focus:outline-none focus:border-[#182338] focus:bg-white transition mm-font"
+          placeholder="Search No., Kanji, 熟語, reading, or Myanmar meaning..."
+          class="w-full px-3.5 py-2 pr-8 text-xs sm:text-sm rounded-xl bg-[#FAF9F6] border border-[#E6E2D8] text-[#182338] placeholder-[#7C8598] focus:outline-none focus:border-[#182338] focus:bg-white transition mm-font"
         />
         <button
           id="clearSearchBtn"
           type="button"
-          title="Clear search"
-          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7C8598] hover:text-[#182338] px-1.5 py-0.5 rounded-lg text-xs font-semibold cursor-pointer"
+          aria-label="Clear search"
+          class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-[#7C8598] hover:text-[#182338] text-xs font-semibold px-1 cursor-pointer"
         >
           ✕
         </button>
       </div>
 
-      <!-- Quiz Mode, Random Deck & Shuffle Now -->
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+      <!-- Compact Action Row: Quiz Mode, Shuffle, Random Drawer Toggle -->
+      <div class="grid grid-cols-3 gap-2">
         <button
-          id="quizModeToggleBtn"
+          id="quizModeBtn"
           type="button"
           aria-pressed="false"
-          class="w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border border-[#E6E2D8] bg-[#FAF9F6] text-[#182338] hover:bg-[#F2EFE9] active:scale-[0.99] transition cursor-pointer"
+          class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-[#E6E2D8] bg-[#FAF9F6] text-[#182338] hover:bg-[#F2EFE9] transition cursor-pointer truncate"
         >
           Quiz Mode: OFF
         </button>
 
         <button
-          id="randomDeckBtn"
+          id="shuffleBtn"
           type="button"
-          class="w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border border-[#EAD79C] bg-[#FCF8EC] text-[#9E7914] hover:bg-[#F8EED0] active:scale-[0.99] transition cursor-pointer mm-font"
+          class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-[#182338] bg-[#182338] text-white hover:bg-[#243452] transition cursor-pointer truncate"
         >
-          🎲 Random (လက်ရှိ Deck)
+          🔀 Shuffle
         </button>
 
         <button
-          id="shuffleNowBtn"
+          id="randomDrawerToggle"
           type="button"
-          class="w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border border-[#182338] bg-[#182338] text-white hover:bg-[#243452] active:scale-[0.99] transition cursor-pointer mm-font"
+          aria-expanded="false"
+          aria-controls="randomDrawer"
+          class="py-2 px-2.5 rounded-xl text-xs font-semibold border border-[#EAD79C] bg-[#FCF8EC] text-[#9E7914] hover:bg-[#F7EBC5] transition cursor-pointer truncate"
         >
-          🔀 Shuffle Now
+          🎲 Random ▾
         </button>
       </div>
 
-      <!-- Shuffle Mode & Card Type Scope -->
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5">
-        <div class="flex flex-wrap items-center gap-1.5" id="shuffleModeGroup" role="group" aria-label="Shuffle Mode">
-          <span class="text-[11px] font-semibold text-[#5C667A] mr-0.5">Order:</span>
-          <button data-shuffle="smart" type="button" class="shuffle-mode-btn px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">
-            Smart
+      <!-- Collapsible Random Drawer (Hidden until clicked) -->
+      <div id="randomDrawer" class="hidden pt-2.5 border-t border-[#F2EFE9] space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <button
+            id="randomCurrentDeckBtn"
+            type="button"
+            class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#182338] text-white hover:bg-[#243452] transition cursor-pointer mm-font"
+          >
+            🎲 Random in Current Deck
           </button>
-          <button data-shuffle="auto" type="button" class="shuffle-mode-btn px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">
-            Auto
-          </button>
-          <button data-shuffle="seq" type="button" class="shuffle-mode-btn px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">
-            Seq
-          </button>
+          <span id="lastPickedBadge" class="hidden text-[11px] font-semibold text-[#9E7914] bg-[#FCF8EC] border border-[#EAD79C] px-2.5 py-0.5 rounded-full truncate"></span>
         </div>
 
-        <div class="flex items-center gap-1" id="cardScopeGroup" role="group" aria-label="Content Scope">
-          <button data-scope="all" type="button" class="card-scope-btn px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">
-            All
-          </button>
-          <button data-scope="kanji" type="button" class="card-scope-btn px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">
-            Kanji
-          </button>
-          <button data-scope="jukugo" type="button" class="card-scope-btn px-2.5 py-1 rounded-full text-xs font-semibold transition cursor-pointer">
-            熟語
-          </button>
+        <div>
+          <span class="block text-[11px] font-medium text-[#5C667A] mb-1.5 mm-font">
+            Quick random by lesson (L1 – L20):
+          </span>
+          <div id="lessonRandomChips" class="grid grid-cols-5 sm:grid-cols-10 gap-1.5"></div>
         </div>
       </div>
 
       <!-- Status Filter Pills -->
-      <div class="flex flex-wrap items-center gap-2 pt-0.5" id="statusFilterGroup">
-        <button data-status="all" type="button" class="status-pill-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer">
+      <div id="statusFilterGroup" class="flex flex-wrap items-center gap-1.5 pt-0.5" role="group" aria-label="Filter by Mastery Status">
+        <button data-status="all" type="button" class="status-pill px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer">
           All
         </button>
-        <button data-status="unseen" type="button" class="status-pill-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer">
+        <button data-status="unseen" type="button" class="status-pill px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer">
           Unseen
         </button>
-        <button data-status="review" type="button" class="status-pill-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer">
+        <button data-status="review" type="button" class="status-pill px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer">
           Need Review
         </button>
-        <button data-status="mastered" type="button" class="status-pill-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer">
+        <button data-status="mastered" type="button" class="status-pill px-3 py-1 rounded-full text-xs font-semibold transition cursor-pointer">
           Mastered
         </button>
       </div>
 
-      <!-- Mastery Counter & Order Note -->
-      <div class="pt-1 flex items-center justify-between gap-3 text-xs sm:text-sm">
-        <span id="masteredSummaryText" class="font-semibold text-[#182338]">
+      <!-- Mastery Progress & Order Status -->
+      <div class="pt-1 flex items-center justify-between gap-2 text-xs">
+        <span id="masteredCountText" class="font-semibold text-[#182338]">
           Mastered: 0 / 0
         </span>
-        <span id="shuffleRoundNote" class="text-xs text-[#5C667A] mm-font truncate">
-          🔀 Smart non-repeating order
+        <span id="orderStatusText" class="text-[#5C667A] mm-font truncate">
+          Non-repeating shuffle active
         </span>
       </div>
     </section>
 
-    <!-- Counter & Status Bar Above Flashcard -->
-    <div class="flex items-center justify-between px-1 mb-2.5 text-xs sm:text-sm font-medium text-[#5C667A]">
-      <span id="cardIndexCounter">Card 1 of 1</span>
-      <span id="currentCardStatusBadge" class="px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#E6E2D8] text-[#5C667A]">
+    <!-- Card Counter & Current Card Status -->
+    <div class="flex items-center justify-between px-1 mb-2 text-xs sm:text-sm font-medium text-[#5C667A]">
+      <span id="cardCounter">Card 1 of 1</span>
+      <span id="cardStatusPill" class="px-3 py-0.5 rounded-full text-xs font-semibold bg-white border border-[#E6E2D8] text-[#5C667A]">
         Unseen
       </span>
     </div>
@@ -266,56 +268,53 @@
     <section id="flashcardStage" class="mb-3.5">
       <div id="flashcardBox" class="perspective-1200">
         <div id="flashcardInner" class="card-inner w-full">
-          <!-- FRONT FACE: Clean & strictly ONLY the target character/term centered -->
+          <!-- Front Face: ONLY target Kanji or 熟語 character -->
           <div
             id="cardFront"
             role="button"
             tabindex="0"
-            aria-label="Tap card to flip"
-            class="card-face bg-white rounded-3xl border border-[#E6E2D8] p-6 sm:p-10 shadow-[0_2px_10px_rgba(24,35,56,0.04)] min-h-[300px] sm:min-h-[340px] flex items-center justify-center cursor-pointer select-none hover:border-[#D7D1C3] transition"
+            aria-label="Flip flashcard"
+            class="card-face bg-white rounded-3xl border border-[#E6E2D8] p-6 sm:p-10 shadow-[0_2px_10px_rgba(24,35,56,0.04)] min-h-[290px] sm:min-h-[330px] flex items-center justify-center cursor-pointer select-none hover:border-[#D6D0C2] transition"
           >
-            <div id="frontCharacterText" class="jp-font font-bold text-[#182338] text-center leading-tight break-words text-7xl sm:text-8xl">
+            <div id="frontTarget" class="jp-font font-bold text-[#182338] text-center leading-tight break-words text-7xl sm:text-8xl">
               住
             </div>
           </div>
 
-          <!-- BACK FACE: Kind badge, No. & Lesson, Reading, Myanmar meaning, Quiz reveal -->
+          <!-- Back Face: Type badge, lesson/number, kana reading(s), Myanmar meaning(s), Quiz reveal -->
           <div
             id="cardBack"
-            class="card-face card-back absolute inset-0 bg-white rounded-3xl border border-[#E6E2D8] p-5 sm:p-6 shadow-[0_6px_20px_rgba(24,35,56,0.07)] overflow-y-auto max-h-[540px] flex flex-col justify-between"
+            class="card-face card-back absolute inset-0 bg-white rounded-3xl border border-[#E6E2D8] p-5 sm:p-6 shadow-[0_6px_20px_rgba(24,35,56,0.07)] overflow-y-auto max-h-[520px] flex flex-col justify-between"
           >
             <div>
-              <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F2EFE9]">
-                <div class="flex flex-wrap items-center gap-2 min-w-0">
-                  <span id="backKindBadge" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold">
+              <div class="flex items-center justify-between gap-2 pb-3 border-b border-[#F2EFE9]">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span id="backTypeBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold">
                     Kanji
                   </span>
-                  <span id="backMetaPill" class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF9F6] text-[#5C667A] border border-[#E6E2D8] mm-font truncate max-w-[220px]">
-                    L1 • No. 111
+                  <span id="backLessonNo" class="text-xs font-medium text-[#5C667A] mm-font truncate">
+                    Ch. 1 • No. 111
                   </span>
                 </div>
 
                 <button
-                  id="flipBackBtn"
+                  id="backFlipBtn"
                   type="button"
-                  class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FAF9F6] text-[#182338] border border-[#E6E2D8] hover:bg-[#F2EFE9] transition cursor-pointer shrink-0"
+                  class="px-3 py-1 rounded-xl text-xs font-semibold bg-[#FAF9F6] text-[#182338] border border-[#E6E2D8] hover:bg-[#F2EFE9] transition cursor-pointer shrink-0"
                 >
-                  Flip
+                  Front
                 </button>
               </div>
 
               <div class="py-4 space-y-3.5">
-                <div class="flex items-center justify-between gap-3">
-                  <div>
-                    <p class="text-[11px] font-semibold uppercase tracking-wider text-[#5C667A]">Item</p>
-                    <p id="backTargetText" class="jp-font text-3xl sm:text-4xl font-bold text-[#182338] mt-0.5">
-                      住
-                    </p>
-                  </div>
+                <div class="flex items-center justify-between gap-2">
+                  <p id="backTargetWord" class="jp-font text-3xl sm:text-4xl font-bold text-[#182338]">
+                    住
+                  </p>
                   <button
-                    id="quizRevealBtn"
+                    id="revealAnswerBtn"
                     type="button"
-                    class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FCF8EC] text-[#9E7914] border border-[#EAD79C] hover:bg-[#F8EED0] transition cursor-pointer shrink-0"
+                    class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#FCF8EC] text-[#9E7914] border border-[#EAD79C] hover:bg-[#F7EBC5] transition cursor-pointer shrink-0"
                   >
                     Reveal Answer
                   </button>
@@ -324,9 +323,9 @@
                 <div class="rounded-2xl bg-[#FAF9F6] border border-[#F2EFE9] p-4 space-y-3">
                   <div>
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-[#5C667A]">
-                      Reading (Hiragana)
+                      Reading (Kana)
                     </p>
-                    <p id="backReadingText" class="jp-font text-lg font-semibold text-[#9E7914] mt-0.5">
+                    <p id="backReading" class="jp-font text-lg font-semibold text-[#9E7914] mt-0.5">
                       じゅう / す（む）
                     </p>
                   </div>
@@ -335,25 +334,20 @@
                     <p class="text-[11px] font-semibold uppercase tracking-wider text-[#5C667A]">
                       Myanmar Meaning
                     </p>
-                    <p id="backMeaningText" class="mm-font text-base font-medium text-[#182338] mt-0.5 leading-relaxed">
+                    <p id="backMeaning" class="mm-font text-base font-medium text-[#182338] mt-0.5 leading-relaxed">
                       နေထိုင်သည် / ပြည်သူ
                     </p>
-                  </div>
-
-                  <div class="pt-2.5 border-t border-[#F2EFE9] flex items-center justify-between gap-2 text-xs text-[#5C667A]">
-                    <span id="backParentKanji" class="mm-font truncate">Kanji: 住 (No. 111)</span>
-                    <span id="backLessonName" class="mm-font truncate">Lesson 1 (住所 = လိပ်စာ)</span>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div class="pt-2.5 border-t border-[#F2EFE9] flex items-center justify-between gap-2 text-xs text-[#5C667A] mm-font">
-              <span>အောက်ပါ Need Review / Master ခလုတ်ဖြင့် မှတ်သားပါ</span>
+            <div class="pt-2.5 border-t border-[#F2EFE9] flex items-center justify-between gap-2 text-xs text-[#5C667A]">
+              <span id="backSourceNote" class="mm-font truncate">Kanji 住 • Lesson 1 (住所 = လိပ်စာ)</span>
               <button
-                id="setUnseenBtn"
+                id="markUnseenBtn"
                 type="button"
-                class="px-2.5 py-1 rounded-lg text-xs font-medium border border-[#E6E2D8] bg-[#FAF9F6] text-[#5C667A] hover:bg-[#F2EFE9] transition cursor-pointer shrink-0"
+                class="px-2.5 py-1 rounded-lg text-xs font-medium bg-[#FAF9F6] text-[#5C667A] border border-[#E6E2D8] hover:bg-[#F2EFE9] transition cursor-pointer shrink-0"
               >
                 Unseen
               </button>
@@ -363,53 +357,62 @@
       </div>
 
       <!-- Empty State -->
-      <div id="emptyStateBox" class="hidden bg-white rounded-3xl border border-[#E6E2D8] p-8 text-center">
-        <p class="text-base font-bold text-[#182338] mb-1">No matching cards</p>
-        <p class="text-sm text-[#5C667A] mm-font mb-4">
+      <div id="emptyState" class="hidden bg-white rounded-3xl border border-[#E6E2D8] p-8 text-center">
+        <p class="text-base font-bold text-[#182338] mb-1">No cards found</p>
+        <p class="text-xs sm:text-sm text-[#5C667A] mm-font mb-4">
           လက်ရှိ filter သို့မဟုတ် search နှင့် ကိုက်ညီသော card မရှိပါ။
         </p>
         <button
-          id="resetFilterBtn"
+          id="clearFiltersBtn"
           type="button"
-          class="px-4 py-2 rounded-xl text-sm font-semibold bg-[#182338] text-white hover:bg-[#243452] transition cursor-pointer"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-[#182338] text-white hover:bg-[#243452] transition cursor-pointer"
         >
-          Show All in Deck
+          Show All Cards
         </button>
       </div>
     </section>
 
-    <!-- Prominent Per-Card Action Row: Need Review & Master -->
-    <section id="perCardActionRow" class="grid grid-cols-2 gap-3 mb-3" aria-label="Mark Card Mastery">
+    <!-- Primary Card Mastery Bar: Need Review & Master -->
+    <section id="masteryActionBar" class="grid grid-cols-2 gap-3 mb-3" aria-label="Card Mastery Actions">
       <button
-        id="cardNeedReviewBtn"
+        id="needReviewBtn"
         type="button"
-        class="py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border transition active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 mm-font"
+        class="py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border transition active:scale-[0.99] cursor-pointer mm-font"
       >
-        <span>📌 Need Review</span>
+        Need Review
       </button>
 
       <button
-        id="cardMasterBtn"
+        id="masterBtn"
         type="button"
-        class="py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border transition active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 mm-font"
+        class="py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border transition active:scale-[0.99] cursor-pointer mm-font"
       >
-        <span>✓ Master</span>
+        Master
       </button>
     </section>
 
-    <!-- Bottom Prev / Next Bar -->
-    <nav class="flex items-center justify-between gap-3" aria-label="Flashcard Navigation">
+    <!-- Spacious Navigation Row: Prev / Flip / Next -->
+    <nav class="grid grid-cols-3 gap-2.5" aria-label="Flashcard Navigation">
       <button
         id="prevBtn"
         type="button"
-        class="flex-1 py-3 px-4 rounded-2xl text-sm font-semibold bg-white text-[#182338] border border-[#E6E2D8] hover:bg-[#F2EFE9] disabled:opacity-40 disabled:pointer-events-none active:scale-[0.99] transition cursor-pointer"
+        class="py-3 px-3 rounded-2xl text-xs sm:text-sm font-semibold bg-white text-[#182338] border border-[#E6E2D8] hover:bg-[#F2EFE9] disabled:opacity-40 disabled:pointer-events-none active:scale-[0.99] transition cursor-pointer"
       >
         ← Prev
       </button>
+
+      <button
+        id="flipBtn"
+        type="button"
+        class="py-3 px-3 rounded-2xl text-xs sm:text-sm font-semibold bg-[#FAF9F6] text-[#182338] border border-[#E6E2D8] hover:bg-[#F2EFE9] disabled:opacity-40 disabled:pointer-events-none active:scale-[0.99] transition cursor-pointer"
+      >
+        Flip
+      </button>
+
       <button
         id="nextBtn"
         type="button"
-        class="flex-1 py-3 px-4 rounded-2xl text-sm font-semibold bg-[#182338] text-white hover:bg-[#243452] disabled:opacity-40 disabled:pointer-events-none active:scale-[0.99] transition cursor-pointer"
+        class="py-3 px-3 rounded-2xl text-xs sm:text-sm font-semibold bg-[#182338] text-white hover:bg-[#243452] disabled:opacity-40 disabled:pointer-events-none active:scale-[0.99] transition cursor-pointer"
       >
         Next →
       </button>
@@ -417,36 +420,36 @@
 
     <!-- Toast / Confirmation Bar -->
     <div id="toastBar" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-md w-[92%] bg-[#182338] text-white rounded-2xl px-4 py-3 shadow-lg flex items-center justify-between gap-3 text-xs sm:text-sm">
-      <span id="toastText" class="mm-font"></span>
+      <span id="toastMessage" class="mm-font"></span>
       <div id="toastActions" class="flex items-center gap-2 shrink-0"></div>
     </div>
   </div>
 
   <script>
     /**
-     * Neko Japanese Hub — N4 Kanji & 熟語 Flashcards (Lessons 1–20, No. 111–310)
+     * Neko Japanese Hub — Streamlined N4 Kanji & 熟語 Flashcards (No. 111–310, Ch. 1–20)
      */
     const LESSONS = [
-      { id: 1, label: "L1", title: "Lesson 1 (住所 = လိပ်စာ)", startNo: 111, endNo: 120 },
-      { id: 2, label: "L2", title: "Lesson 2 (形容詞 - 1)", startNo: 121, endNo: 130 },
-      { id: 3, label: "L3", title: "Lesson 3 (形容詞 - 2)", startNo: 131, endNo: 140 },
-      { id: 4, label: "L4", title: "Lesson 4 (形容詞 - 3)", startNo: 141, endNo: 150 },
-      { id: 5, label: "L5", title: "Lesson 5 (趣味 = ဝါသနာ)", startNo: 151, endNo: 160 },
-      { id: 6, label: "L6", title: "Lesson 6 (仕事 = အလုပ်)", startNo: 161, endNo: 170 },
-      { id: 7, label: "L7", title: "Lesson 7 (自然 = သဘာဝ)", startNo: 171, endNo: 180 },
-      { id: 8, label: "L8", title: "Lesson 8 (季節 = ရာသီဥတု)", startNo: 181, endNo: 190 },
-      { id: 9, label: "L9", title: "Lesson 9 (体 = ခန္ဓာကိုယ်)", startNo: 191, endNo: 200 },
-      { id: 10, label: "L10", title: "Lesson 10 (時 = အချိန်)", startNo: 201, endNo: 210 },
-      { id: 11, label: "L11", title: "Lesson 11 (動詞 - 1)", startNo: 211, endNo: 220 },
-      { id: 12, label: "L12", title: "Lesson 12 (家族 = မိသားစု)", startNo: 221, endNo: 230 },
-      { id: 13, label: "L13", title: "Lesson 13 (生活 = နေထိုင်မှုဘဝ)", startNo: 231, endNo: 240 },
-      { id: 14, label: "L14", title: "Lesson 14 (食べ物 = အစားအစာ)", startNo: 241, endNo: 250 },
-      { id: 15, label: "L15", title: "Lesson 15 (部首 = အစိတ်အပိုင်း)", startNo: 251, endNo: 260 },
-      { id: 16, label: "L16", title: "Lesson 16 (場所 = နေရာ)", startNo: 261, endNo: 270 },
-      { id: 17, label: "L17", title: "Lesson 17 (交通 = လမ်းပန်းဆက်သွယ်ရေး)", startNo: 271, endNo: 280 },
-      { id: 18, label: "L18", title: "Lesson 18 (学校 - 1)", startNo: 281, endNo: 290 },
-      { id: 19, label: "L19", title: "Lesson 19 (学校 - 2)", startNo: 291, endNo: 300 },
-      { id: 20, label: "L20", title: "Lesson 20 (動詞 - 2)", startNo: 301, endNo: 310 }
+      { id: 1, chLabel: "Ch. 1", chip: "L1", title: "Lesson 1 (住所 = လိပ်စာ)", startNo: 111, endNo: 120 },
+      { id: 2, chLabel: "Ch. 2", chip: "L2", title: "Lesson 2 (形容詞 - 1)", startNo: 121, endNo: 130 },
+      { id: 3, chLabel: "Ch. 3", chip: "L3", title: "Lesson 3 (形容詞 - 2)", startNo: 131, endNo: 140 },
+      { id: 4, chLabel: "Ch. 4", chip: "L4", title: "Lesson 4 (形容詞 - 3)", startNo: 141, endNo: 150 },
+      { id: 5, chLabel: "Ch. 5", chip: "L5", title: "Lesson 5 (趣味 = ဝါသနာ)", startNo: 151, endNo: 160 },
+      { id: 6, chLabel: "Ch. 6", chip: "L6", title: "Lesson 6 (仕事 = အလုပ်)", startNo: 161, endNo: 170 },
+      { id: 7, chLabel: "Ch. 7", chip: "L7", title: "Lesson 7 (自然 = သဘာဝ)", startNo: 171, endNo: 180 },
+      { id: 8, chLabel: "Ch. 8", chip: "L8", title: "Lesson 8 (季節 = ရာသီဥတု)", startNo: 181, endNo: 190 },
+      { id: 9, chLabel: "Ch. 9", chip: "L9", title: "Lesson 9 (体 = ခန္ဓာကိုယ်)", startNo: 191, endNo: 200 },
+      { id: 10, chLabel: "Ch. 10", chip: "L10", title: "Lesson 10 (時 = အချိန်)", startNo: 201, endNo: 210 },
+      { id: 11, chLabel: "Ch. 11", chip: "L11", title: "Lesson 11 (動詞 - 1)", startNo: 211, endNo: 220 },
+      { id: 12, chLabel: "Ch. 12", chip: "L12", title: "Lesson 12 (家族 = မိသားစု)", startNo: 221, endNo: 230 },
+      { id: 13, chLabel: "Ch. 13", chip: "L13", title: "Lesson 13 (生活 = နေထိုင်မှုဘဝ)", startNo: 231, endNo: 240 },
+      { id: 14, chLabel: "Ch. 14", chip: "L14", title: "Lesson 14 (食べ物 = အစားအစာ)", startNo: 241, endNo: 250 },
+      { id: 15, chLabel: "Ch. 15", chip: "L15", title: "Lesson 15 (部首 = အစိတ်အပိုင်း)", startNo: 251, endNo: 260 },
+      { id: 16, chLabel: "Ch. 16", chip: "L16", title: "Lesson 16 (場所 = နေရာ)", startNo: 261, endNo: 270 },
+      { id: 17, chLabel: "Ch. 17", chip: "L17", title: "Lesson 17 (交通 = လမ်းပန်းဆက်သွယ်ရေး)", startNo: 271, endNo: 280 },
+      { id: 18, chLabel: "Ch. 18", chip: "L18", title: "Lesson 18 (学校 - 1)", startNo: 281, endNo: 290 },
+      { id: 19, chLabel: "Ch. 19", chip: "L19", title: "Lesson 19 (学校 - 2)", startNo: 291, endNo: 300 },
+      { id: 20, chLabel: "Ch. 20", chip: "L20", title: "Lesson 20 (動詞 - 2)", startNo: 301, endNo: 310 }
     ];
 
     const KANJI_DATA = [
@@ -691,7 +694,7 @@
       { no: 158, lesson: 5, kanji: "旅", reading: "りょ / たび", meaning: "ခရီးသွားခြင်း", vocab: [
         { word: "旅行する", reading: "りょこうする", meaning: "ခရီးသွားသည်" },
         { word: "旅館", reading: "りょかん", meaning: "ဂျပန်စတိုင်တည်းခိုရိပ်သာ" },
-        { word: "旅", reading: "たび", meaning: "ခရီး" }
+        { word: 158, word: "旅", reading: "たび", meaning: "ခရီး" }
       ]},
       { no: 159, lesson: 5, kanji: "世", reading: "せい・せ / よ", meaning: "လောက / ခေတ် / ရာစု", vocab: [
         { word: "世話をする", reading: "せわをする", meaning: "ကိစ္စကြီးငယ်ပြုလုပ်သည်" },
@@ -743,7 +746,7 @@
       ]},
       { no: 168, lesson: 6, kanji: "屋", reading: "おく / や", meaning: "ဆိုင် / အခန်း / အမိုး", vocab: [
         { word: "本屋", reading: "ほんや", meaning: "စာအုပ်ဆိုင်" },
-        { word: "屋上", reading: "おくじょう", meaning: "ခေါင်မိုးထပ်" },
+        { word: 168, word: "屋上", reading: "おくじょう", meaning: "ခေါင်မိုးထပ်" },
         { word: "八百屋", reading: "やおや", meaning: "ဟင်းသီးဟင်းရွက်ဆိုင်" },
         { word: "部屋", reading: "へや", meaning: "အခန်း" }
       ]},
@@ -1544,41 +1547,44 @@
     ];
 
     /**
-     * Build individual flashcards for every Kanji (No. 111–310) and every 熟語 item.
+     * Flatten every N4 Kanji (No. 111–310) and every individual 熟語 item into standalone flashcards.
      */
-    function buildAllFlashcards() {
-      const lessonMap = new Map(LESSONS.map(l => [l.id, l]));
+    function createFlashcards() {
+      const lessonLookup = new Map(LESSONS.map(l => [l.id, l]));
       const cards = [];
 
-      KANJI_DATA.forEach(item => {
-        const lessonInfo = lessonMap.get(item.lesson);
-        const lessonLabel = lessonInfo ? lessonInfo.label : `L${item.lesson}`;
-        const lessonTitle = lessonInfo ? lessonInfo.title : `Lesson ${item.lesson}`;
+      KANJI_DATA.forEach(entry => {
+        const lessonInfo = lessonLookup.get(entry.lesson);
+        const chLabel = lessonInfo ? lessonInfo.chLabel : `Ch. ${entry.lesson}`;
+        const chipLabel = lessonInfo ? lessonInfo.chip : `L${entry.lesson}`;
+        const lessonTitle = lessonInfo ? lessonInfo.title : `Lesson ${entry.lesson}`;
 
         cards.push({
-          id: `k-${item.no}`,
+          id: `kanji-${entry.no}`,
           kind: "kanji",
-          target: item.kanji,
-          reading: item.reading,
-          meaning: item.meaning,
-          kanjiNo: item.no,
-          parentKanji: item.kanji,
-          lesson: item.lesson,
-          lessonLabel,
+          target: entry.kanji,
+          reading: entry.reading,
+          meaning: entry.meaning,
+          kanjiNo: entry.no,
+          parentKanji: entry.kanji,
+          lesson: entry.lesson,
+          chLabel,
+          chipLabel,
           lessonTitle
         });
 
-        item.vocab.forEach((v, idx) => {
+        entry.vocab.forEach((v, idx) => {
           cards.push({
-            id: `v-${item.no}-${idx}`,
+            id: `jukugo-${entry.no}-${idx}`,
             kind: "jukugo",
             target: v.word,
             reading: v.reading,
             meaning: v.meaning,
-            kanjiNo: item.no,
-            parentKanji: item.kanji,
-            lesson: item.lesson,
-            lessonLabel,
+            kanjiNo: entry.no,
+            parentKanji: entry.kanji,
+            lesson: entry.lesson,
+            chLabel,
+            chipLabel,
             lessonTitle
           });
         });
@@ -1587,94 +1593,88 @@
       return cards;
     }
 
-    const ALL_CARDS = buildAllFlashcards();
+    const ALL_CARDS = createFlashcards();
 
-    function buildDeckList() {
-      const list = LESSONS.map(l => ({
-        key: l.label,
-        label: l.label,
+    function createDecks() {
+      const chapters = LESSONS.map(l => ({
+        key: `Ch.${l.id}`,
+        label: l.chLabel,
         type: "single",
         maxLesson: l.id,
-        summary: `${l.label} • No. ${l.startNo}–${l.endNo}`,
-        nextText: `Next step: ${l.label} (No. ${l.startNo}–${l.endNo})`
+        rangeTag: `${l.chLabel} • ${l.startNo}–${l.endNo}`,
+        nextText: `Next step: ${l.chLabel} (No. ${l.startNo}–${l.endNo})`
       }));
 
-      const cumTargets = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 18, 20];
-      cumTargets.forEach(end => {
+      const cumEndLessons = [2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 15, 18, 20];
+      const cumulatives = cumEndLessons.map(end => {
         const key = `1-${end}`;
         const label = end === 2 ? "1+2" : `1–${end}`;
         const endNo = 110 + end * 10;
-        list.push({
+        return {
           key,
           label,
           type: "cumulative",
           maxLesson: end,
-          summary: `L1–L${end} • No. 111–${endNo}`,
+          rangeTag: `Ch. 1–${end} • 111–${endNo}`,
           nextText: `Next step: ${label} (No. 111–${endNo})`
-        });
+        };
       });
 
-      return list;
+      return [...chapters, ...cumulatives];
     }
 
-    const DECKS = buildDeckList();
-    const STORAGE_KEY = "neko_n4_kanji_jukugo_v1";
+    const DECKS = createDecks();
+    const STORAGE_KEY = "neko_n4_streamlined_v1";
 
     const state = {
-      deckKey: "L1",
+      deckKey: "Ch.1",
       scope: "all", // 'all' | 'kanji' | 'jukugo'
-      shuffleMode: "smart", // 'smart' | 'auto' | 'seq'
       statusFilter: "all", // 'all' | 'unseen' | 'review' | 'mastered'
       searchQuery: "",
       quizMode: false,
       revealedIds: {},
+      randomDrawerOpen: false,
+      lastRandomId: null,
+      lastPickedText: "",
       isFlipped: false,
       currentIndex: 0,
-      lastRandomId: null,
-      lastRandomLabel: "",
-      lastShuffleMessage: "Smart non-repeating order",
-      ordersByKey: {},
-      mastery: {} // { [id]: 'unseen' | 'review' | 'mastered' }
+      roundByDeck: {},
+      ordersByDeck: {},
+      mastery: {}
     };
 
-    function randInt(maxExclusive) {
+    function randomInt(maxExclusive) {
       if (maxExclusive <= 1) return 0;
       if (window.crypto && typeof window.crypto.getRandomValues === "function") {
         const range = 0x100000000;
         const limit = range - (range % maxExclusive);
-        const buf = new Uint32Array(1);
-        let n = 0;
+        const arr = new Uint32Array(1);
+        let value = 0;
         do {
-          window.crypto.getRandomValues(buf);
-          n = buf[0];
-        } while (n >= limit);
-        return n % maxExclusive;
+          window.crypto.getRandomValues(arr);
+          value = arr[0];
+        } while (value >= limit);
+        return value % maxExclusive;
       }
       return Math.floor(Math.random() * maxExclusive);
     }
 
-    function shuffleArray(items) {
-      const arr = items.slice();
-      for (let i = arr.length - 1; i > 0; i--) {
-        const j = randInt(i + 1);
-        const tmp = arr[i];
-        arr[i] = arr[j];
-        arr[j] = tmp;
+    function fisherYates(items) {
+      const copy = items.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = randomInt(i + 1);
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
       }
-      return arr;
+      return copy;
     }
 
-    function adjacencyPenalty(a, b) {
-      if (!a || !b) return 0;
-      let penalty = 0;
-      if (a.target === b.target) penalty += 100;
-      if (a.kanjiNo === b.kanjiNo) penalty += 10;
-      if (a.parentKanji === b.parentKanji) penalty += 8;
-      if (a.kind === b.kind) penalty += 2;
-      return penalty;
-    }
-
-    function createNonRepeatingOrder(cards, previousIds, useSmartSpread) {
+    /**
+     * Generates a shuffled sequence while avoiding repeating the exact previous sequence
+     * or placing identical/same-kanji items right next to each other when possible.
+     */
+    function buildNonRepeatingOrder(cards, previousIds) {
       if (!Array.isArray(cards) || cards.length === 0) return [];
       const ids = cards.map(c => c.id);
       if (ids.length === 1) return ids;
@@ -1684,107 +1684,100 @@
       let best = [];
 
       for (let attempt = 0; attempt < 8; attempt++) {
-        let candidate = [];
-        if (!useSmartSpread) {
-          candidate = shuffleArray(ids);
-        } else {
-          const pool = shuffleArray(ids).map(id => cardMap.get(id)).filter(Boolean);
-          const first = pool.splice(randInt(pool.length), 1)[0];
-          const arranged = [first];
+        const pool = fisherYates(ids).map(id => cardMap.get(id)).filter(Boolean);
+        const first = pool.splice(randomInt(pool.length), 1)[0];
+        const ordered = [first];
 
-          while (pool.length > 0) {
-            const prevCard = arranged[arranged.length - 1];
-            const sampleCount = Math.min(pool.length, 6);
-            const candidates = [];
-            const copyPool = pool.slice();
+        while (pool.length > 0) {
+          const prev = ordered[ordered.length - 1];
+          const sampleSize = Math.min(pool.length, 6);
+          const picks = [];
+          const tempPool = pool.slice();
 
-            for (let s = 0; s < sampleCount; s++) {
-              const pick = copyPool.splice(randInt(copyPool.length), 1)[0];
-              candidates.push({
-                card: pick,
-                idxInPool: pool.indexOf(pick),
-                score: adjacencyPenalty(prevCard, pick)
-              });
-            }
-
-            candidates.sort((x, y) => x.score - y.score);
-            const bestScore = candidates[0].score;
-            const tied = candidates.filter(x => x.score === bestScore);
-            const chosen = tied[randInt(tied.length)];
-            arranged.push(chosen.card);
-            pool.splice(chosen.idxInPool, 1);
+          for (let s = 0; s < sampleSize; s++) {
+            const item = tempPool.splice(randomInt(tempPool.length), 1)[0];
+            let penalty = 0;
+            if (item.target === prev.target) penalty += 100;
+            if (item.kanjiNo === prev.kanjiNo) penalty += 10;
+            if (item.kind === prev.kind) penalty += 2;
+            picks.push({ item, poolIdx: pool.indexOf(item), penalty });
           }
 
-          candidate = arranged.map(c => c.id);
+          picks.sort((a, b) => a.penalty - b.penalty);
+          const minPenalty = picks[0].penalty;
+          const tied = picks.filter(p => p.penalty === minPenalty);
+          const chosen = tied[randomInt(tied.length)];
+          ordered.push(chosen.item);
+          pool.splice(chosen.poolIdx, 1);
         }
 
-        best = candidate;
-        if (candidate.join("|") !== prevKey) break;
+        best = ordered.map(c => c.id);
+        if (best.join("|") !== prevKey) break;
       }
 
       if (Array.isArray(previousIds) && previousIds.length > 1 && best[0] === previousIds[0]) {
-        const swapAt = 1 + randInt(best.length - 1);
+        const swapIdx = 1 + randomInt(best.length - 1);
         const tmp = best[0];
-        best[0] = best[swapAt];
-        best[swapAt] = tmp;
+        best[0] = best[swapIdx];
+        best[swapIdx] = tmp;
       }
 
       return best;
     }
 
-    function getOrderKey() {
-      return `${state.scope}__${state.deckKey}`;
+    function getOrderStorageKey() {
+      return `${state.scope}::${state.deckKey}`;
     }
 
-    function loadStorage() {
+    function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (!raw) return;
-        const data = JSON.parse(raw);
-        if (!data || typeof data !== "object") return;
+        const saved = JSON.parse(raw);
+        if (!saved || typeof saved !== "object") return;
 
-        if (data.mastery && typeof data.mastery === "object") state.mastery = data.mastery;
-        if (typeof data.deckKey === "string" && DECKS.some(d => d.key === data.deckKey)) state.deckKey = data.deckKey;
-        if (["all", "kanji", "jukugo"].includes(data.scope)) state.scope = data.scope;
-        if (["smart", "auto", "seq"].includes(data.shuffleMode)) state.shuffleMode = data.shuffleMode;
-        if (["all", "unseen", "review", "mastered"].includes(data.statusFilter)) state.statusFilter = data.statusFilter;
-        if (typeof data.quizMode === "boolean") state.quizMode = data.quizMode;
-        if (data.ordersByKey && typeof data.ordersByKey === "object") state.ordersByKey = data.ordersByKey;
+        if (saved.mastery && typeof saved.mastery === "object") state.mastery = saved.mastery;
+        if (typeof saved.deckKey === "string" && DECKS.some(d => d.key === saved.deckKey)) state.deckKey = saved.deckKey;
+        if (["all", "kanji", "jukugo"].includes(saved.scope)) state.scope = saved.scope;
+        if (["all", "unseen", "review", "mastered"].includes(saved.statusFilter)) state.statusFilter = saved.statusFilter;
+        if (typeof saved.quizMode === "boolean") state.quizMode = saved.quizMode;
+        if (saved.ordersByDeck && typeof saved.ordersByDeck === "object") state.ordersByDeck = saved.ordersByDeck;
+        if (saved.roundByDeck && typeof saved.roundByDeck === "object") state.roundByDeck = saved.roundByDeck;
       } catch (err) {
-        console.warn("Storage load failed:", err);
+        console.warn("Unable to load saved state:", err);
       }
     }
 
-    function saveStorage() {
+    function saveState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
           mastery: state.mastery,
           deckKey: state.deckKey,
           scope: state.scope,
-          shuffleMode: state.shuffleMode,
           statusFilter: state.statusFilter,
           quizMode: state.quizMode,
-          ordersByKey: state.ordersByKey
+          ordersByDeck: state.ordersByDeck,
+          roundByDeck: state.roundByDeck
         }));
       } catch (err) {
-        console.warn("Storage save failed:", err);
+        console.warn("Unable to save state:", err);
       }
     }
 
     function getCardStatus(id) {
-      const st = state.mastery[id];
-      return st === "review" || st === "mastered" ? st : "unseen";
+      const val = state.mastery[id];
+      return val === "review" || val === "mastered" ? val : "unseen";
     }
 
-    function getStatusLabel(st) {
-      if (st === "mastered") return "Mastered";
-      if (st === "review") return "Need Review";
+    function getStatusLabel(status) {
+      if (status === "mastered") return "Mastered";
+      if (status === "review") return "Need Review";
       return "Unseen";
     }
 
-    function getStatusPillStyle(st) {
-      if (st === "mastered") return "bg-emerald-50 text-emerald-800 border-emerald-200";
-      if (st === "review") return "bg-[#FCF8EC] text-[#9E7914] border-[#EAD79C]";
+    function getStatusBadgeClasses(status) {
+      if (status === "mastered") return "bg-emerald-50 text-emerald-800 border-emerald-200";
+      if (status === "review") return "bg-[#FCF8EC] text-[#9E7914] border-[#EAD79C]";
       return "bg-white text-[#5C667A] border-[#E6E2D8]";
     }
 
@@ -1798,179 +1791,179 @@
       return ALL_CARDS;
     }
 
-    function getDeckCards() {
+    function getDeckBaseCards() {
       const deck = getActiveDeck();
       return getScopedCards().filter(card =>
         deck.type === "single" ? card.lesson === deck.maxLesson : card.lesson <= deck.maxLesson
       );
     }
 
-    function getOrderedDeckCards(forceFresh = false) {
-      const base = getDeckCards();
+    function getDeckOrderedCards() {
+      const base = getDeckBaseCards();
       if (base.length === 0) return [];
-      if (state.shuffleMode === "seq") return base.slice();
 
-      const key = getOrderKey();
-      const prevIds = Array.isArray(state.ordersByKey[key]) ? state.ordersByKey[key] : [];
-      const idSet = new Set(base.map(c => c.id));
-      const validExisting = prevIds.length === base.length && prevIds.every(id => idSet.has(id));
+      const storageKey = getOrderStorageKey();
+      const prevIds = Array.isArray(state.ordersByDeck[storageKey]) ? state.ordersByDeck[storageKey] : [];
+      const validIds = new Set(base.map(c => c.id));
+      const isValid = prevIds.length === base.length && prevIds.every(id => validIds.has(id));
 
-      if (forceFresh || !validExisting) {
-        state.ordersByKey[key] = createNonRepeatingOrder(base, prevIds, state.shuffleMode === "smart");
-        saveStorage();
+      if (!isValid) {
+        state.ordersByDeck[storageKey] = buildNonRepeatingOrder(base, prevIds);
+        state.roundByDeck[storageKey] = (state.roundByDeck[storageKey] || 0) + 1;
+        saveState();
       }
 
       const map = new Map(base.map(c => [c.id, c]));
-      return (state.ordersByKey[key] || []).map(id => map.get(id)).filter(Boolean);
+      return state.ordersByDeck[storageKey].map(id => map.get(id)).filter(Boolean);
     }
 
-    function reshuffleCurrentDeck(customMsg) {
-      if (state.shuffleMode === "seq") {
-        state.shuffleMode = "smart";
+    function rotateShuffleOrder() {
+      const base = getDeckBaseCards();
+      if (base.length === 0) {
+        showToast("လက်ရှိ deck တွင် card မရှိပါ။");
+        return;
       }
-      const base = getDeckCards();
-      const key = getOrderKey();
-      const prevIds = Array.isArray(state.ordersByKey[key]) ? state.ordersByKey[key] : [];
-      state.ordersByKey[key] = createNonRepeatingOrder(base, prevIds, state.shuffleMode === "smart");
+
+      const storageKey = getOrderStorageKey();
+      const prevIds = Array.isArray(state.ordersByDeck[storageKey]) ? state.ordersByDeck[storageKey] : [];
+      state.ordersByDeck[storageKey] = buildNonRepeatingOrder(base, prevIds);
+      state.roundByDeck[storageKey] = (state.roundByDeck[storageKey] || 0) + 1;
       state.currentIndex = 0;
       state.isFlipped = false;
       state.revealedIds = {};
-      state.lastShuffleMessage = customMsg || `Shuffled ${base.length} cards`;
-      saveStorage();
+      saveState();
+
       renderControls();
       renderCard();
-      showToast(`🔀 ${state.lastShuffleMessage}`);
+      const roundNum = state.roundByDeck[storageKey];
+      showToast(`🔀 Round #${roundNum} — အစီအစဉ်သစ် မွှေပြီးပါပြီ`);
     }
 
     function getFilteredCards() {
-      const ordered = getOrderedDeckCards(false);
-      const q = state.searchQuery.trim().toLowerCase();
+      const ordered = getDeckOrderedCards();
+      const query = state.searchQuery.trim().toLowerCase();
 
       return ordered.filter(card => {
-        const st = getCardStatus(card.id);
-        if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
-        if (!q) return true;
+        const status = getCardStatus(card.id);
+        if (state.statusFilter !== "all" && status !== state.statusFilter) return false;
+        if (!query) return true;
 
         return (
-          card.target.toLowerCase().includes(q) ||
-          card.reading.toLowerCase().includes(q) ||
-          card.meaning.toLowerCase().includes(q) ||
-          String(card.kanjiNo).includes(q) ||
-          card.parentKanji.toLowerCase().includes(q) ||
-          card.lessonLabel.toLowerCase().includes(q) ||
-          card.lessonTitle.toLowerCase().includes(q)
+          card.target.toLowerCase().includes(query) ||
+          card.reading.toLowerCase().includes(query) ||
+          card.meaning.toLowerCase().includes(query) ||
+          String(card.kanjiNo).includes(query) ||
+          card.parentKanji.toLowerCase().includes(query) ||
+          card.lessonTitle.toLowerCase().includes(query)
         );
       });
     }
 
     function renderDecks() {
-      const lessonRow = document.getElementById("lessonButtonsRow");
+      const chapterRow = document.getElementById("chapterButtonsRow");
       const cumRow = document.getElementById("cumulativeButtonsRow");
       const activeDeck = getActiveDeck();
 
-      lessonRow.innerHTML = "";
+      chapterRow.innerHTML = "";
       cumRow.innerHTML = "";
 
       DECKS.filter(d => d.type === "single").forEach(deck => {
-        const selected = deck.key === activeDeck.key;
+        const active = deck.key === activeDeck.key;
         const btn = document.createElement("button");
-        btn.type = "button";
+        btn.type="button";
         btn.textContent = deck.label;
-        btn.title = deck.summary;
-        btn.className = selected
-          ? "px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#182338] text-white shrink-0 transition cursor-pointer"
-          : "px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#FAF9F6] text-[#182338] border border-[#E6E2D8] hover:bg-[#F2EFE9] shrink-0 transition cursor-pointer";
+        btn.className = active
+          ? "px-3 py-1.5 rounded-full text-xs font-semibold bg-[#182338] text-white shrink-0 transition cursor-pointer"
+          : "px-3 py-1.5 rounded-full text-xs font-medium bg-[#FAF9F6] text-[#182338] border border-[#E6E2D8] hover:bg-[#F2EFE9] shrink-0 transition cursor-pointer";
         btn.addEventListener("click", () => selectDeck(deck.key));
-        lessonRow.appendChild(btn);
+        chapterRow.appendChild(btn);
       });
 
       DECKS.filter(d => d.type === "cumulative").forEach(deck => {
-        const selected = deck.key === activeDeck.key;
+        const active = deck.key === activeDeck.key;
         const btn = document.createElement("button");
-        btn.type = "button";
+        btn.type="button";
         btn.textContent = deck.label;
-        btn.title = deck.summary;
-        btn.className = selected
-          ? "px-3 py-1 rounded-full text-xs font-semibold bg-[#C59B27] text-white shrink-0 transition cursor-pointer"
-          : "px-3 py-1 rounded-full text-xs font-medium bg-white text-[#5C667A] border border-[#E6E2D8] hover:bg-[#FAF9F6] hover:text-[#182338] shrink-0 transition cursor-pointer";
+        btn.className = active
+          ? "px-2.5 py-1 rounded-full text-xs font-semibold bg-[#C59B27] text-white shrink-0 transition cursor-pointer"
+          : "px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF9F6] text-[#5C667A] border border-[#E6E2D8] hover:bg-[#F2EFE9] hover:text-[#182338] shrink-0 transition cursor-pointer";
         btn.addEventListener("click", () => selectDeck(deck.key));
         cumRow.appendChild(btn);
       });
 
-      document.getElementById("activeDeckSummaryPill").textContent = activeDeck.summary;
+      document.getElementById("activeRangeTag").textContent = activeDeck.rangeTag;
 
       const idx = DECKS.findIndex(d => d.key === activeDeck.key);
       const nextDeck = DECKS[(idx + 1) % DECKS.length];
-      document.getElementById("nextStepText").textContent = nextDeck.nextText;
+      document.getElementById("nextStepLabel").textContent = nextDeck.nextText;
 
-      renderPerLessonRandom();
+      renderLessonRandomChips();
     }
 
     function selectDeck(deckKey) {
       state.deckKey = deckKey;
-      if (state.shuffleMode !== "seq") {
-        const base = getDeckCards();
-        const key = getOrderKey();
-        const prevIds = Array.isArray(state.ordersByKey[key]) ? state.ordersByKey[key] : [];
-        state.ordersByKey[key] = createNonRepeatingOrder(base, prevIds, state.shuffleMode === "smart");
-        state.lastShuffleMessage = `${deckKey} shuffled (${base.length})`;
-      } else {
-        state.lastShuffleMessage = `${deckKey} sequential`;
+      const base = getDeckBaseCards();
+      const storageKey = getOrderStorageKey();
+      const prevIds = Array.isArray(state.ordersByDeck[storageKey]) ? state.ordersByDeck[storageKey] : [];
+      const validSet = new Set(base.map(c => c.id));
+      const isValid = prevIds.length === base.length && prevIds.every(id => validSet.has(id));
+      if (!isValid) {
+        state.ordersByDeck[storageKey] = buildNonRepeatingOrder(base, prevIds);
+        state.roundByDeck[storageKey] = (state.roundByDeck[storageKey] || 0) + 1;
       }
       state.currentIndex = 0;
       state.isFlipped = false;
-      saveStorage();
+      saveState();
+
       renderDecks();
       renderControls();
       renderCard();
     }
 
-    function getLessonRandomPool(lessonId) {
-      const q = state.searchQuery.trim().toLowerCase();
+    function getLessonPool(lessonId) {
+      const query = state.searchQuery.trim().toLowerCase();
       return getScopedCards().filter(card => {
         if (card.lesson !== lessonId) return false;
-        const st = getCardStatus(card.id);
-        if (state.statusFilter !== "all" && st !== state.statusFilter) return false;
-        if (!q) return true;
+        const status = getCardStatus(card.id);
+        if (state.statusFilter !== "all" && status !== state.statusFilter) return false;
+        if (!query) return true;
         return (
-          card.target.toLowerCase().includes(q) ||
-          card.reading.toLowerCase().includes(q) ||
-          card.meaning.toLowerCase().includes(q) ||
-          String(card.kanjiNo).includes(q) ||
-          card.parentKanji.toLowerCase().includes(q)
+          card.target.toLowerCase().includes(query) ||
+          card.reading.toLowerCase().includes(query) ||
+          card.meaning.toLowerCase().includes(query) ||
+          String(card.kanjiNo).includes(query)
         );
       });
     }
 
-    function renderPerLessonRandom() {
-      const wrap = document.getElementById("perLessonRandomRow");
+    function renderLessonRandomChips() {
+      const wrap = document.getElementById("lessonRandomChips");
       wrap.innerHTML = "";
 
       LESSONS.forEach(lesson => {
-        const pool = getLessonRandomPool(lesson.id);
+        const pool = getLessonPool(lesson.id);
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.textContent = lesson.label;
-        btn.title = `Random from ${lesson.label} (${pool.length} cards)`;
+        btn.textContent = lesson.chip;
         btn.disabled = pool.length === 0;
         btn.className = pool.length > 0
-          ? "py-1.5 px-2 rounded-xl text-xs font-semibold bg-[#FAF9F6] text-[#182338] border border-[#E6E2D8] hover:border-[#C59B27] hover:bg-[#FCF8EC] hover:text-[#9E7914] transition cursor-pointer"
-          : "py-1.5 px-2 rounded-xl text-xs font-medium bg-[#FAF9F6] text-[#B6BDCB] border border-[#EFECE4] opacity-50 cursor-not-allowed";
-        btn.addEventListener("click", () => triggerRandomFromLesson(lesson.id));
+          ? "py-1.5 rounded-lg text-xs font-semibold bg-[#FAF9F6] text-[#182338] border border-[#E6E2D8] hover:border-[#C59B27] hover:bg-[#FCF8EC] hover:text-[#9E7914] transition cursor-pointer"
+          : "py-1.5 rounded-lg text-xs font-medium bg-[#FAF9F6] text-[#B8C0CE] border border-[#EFECE4] opacity-50 cursor-not-allowed";
+        btn.addEventListener("click", () => pickRandomFromLesson(lesson.id));
         wrap.appendChild(btn);
       });
 
-      const badge = document.getElementById("lastRandomTag");
-      if (state.lastRandomLabel) {
-        badge.textContent = `🎲 ${state.lastRandomLabel}`;
+      const badge = document.getElementById("lastPickedBadge");
+      if (state.lastPickedText) {
+        badge.textContent = state.lastPickedText;
         badge.classList.remove("hidden");
       } else {
         badge.classList.add("hidden");
       }
     }
 
-    function triggerRandomFromLesson(lessonId) {
-      const pool = getLessonRandomPool(lessonId);
+    function pickRandomFromLesson(lessonId) {
+      const pool = getLessonPool(lessonId);
       if (pool.length === 0) {
         showToast(`L${lessonId} အတွက် card မရှိပါ။`);
         return;
@@ -1979,23 +1972,24 @@
       const candidates = pool.length > 1 && state.lastRandomId
         ? pool.filter(c => c.id !== state.lastRandomId)
         : pool;
-      const picked = candidates[randInt(candidates.length)];
+      const picked = candidates[randomInt(candidates.length)];
 
-      state.deckKey = `L${picked.lesson}`;
+      state.deckKey = `Ch.${picked.lesson}`;
       state.isFlipped = false;
       state.lastRandomId = picked.id;
-      state.lastRandomLabel = `L${lessonId}: ${picked.target}`;
+      state.lastPickedText = `L${lessonId}: ${picked.target}`;
+      saveState();
 
       renderDecks();
       renderControls();
       const filtered = getFilteredCards();
-      const foundIdx = filtered.findIndex(c => c.id === picked.id);
-      state.currentIndex = foundIdx >= 0 ? foundIdx : 0;
+      const foundIndex = filtered.findIndex(c => c.id === picked.id);
+      state.currentIndex = foundIndex >= 0 ? foundIndex : 0;
       renderCard();
-      showToast(`🎲 L${lessonId} Random → ${picked.target}`);
+      showToast(`🎲 L${lessonId} → ${picked.target}`);
     }
 
-    function triggerRandomFromDeck() {
+    function pickRandomFromCurrentDeck() {
       const list = getFilteredCards();
       if (list.length === 0) {
         showToast("လက်ရှိ deck တွင် card မရှိပါ။");
@@ -2005,102 +1999,99 @@
       const candidates = list.length > 1 && state.lastRandomId
         ? list.filter(c => c.id !== state.lastRandomId)
         : list;
-      const picked = candidates[randInt(candidates.length)];
+      const picked = candidates[randomInt(candidates.length)];
       const idx = list.findIndex(c => c.id === picked.id);
 
       state.currentIndex = idx >= 0 ? idx : 0;
       state.isFlipped = false;
       state.lastRandomId = picked.id;
-      state.lastRandomLabel = `${getActiveDeck().label}: ${picked.target}`;
+      state.lastPickedText = `${getActiveDeck().label}: ${picked.target}`;
 
-      renderPerLessonRandom();
+      renderLessonRandomChips();
       renderCard();
-      showToast(`🎲 Random → ${picked.target} (${picked.lessonLabel})`);
+      showToast(`🎲 Random → ${picked.target}`);
     }
 
     function renderControls() {
-      const quizBtn = document.getElementById("quizModeToggleBtn");
-      quizBtn.setAttribute("aria-pressed", String(state.quizMode));
-      if (state.quizMode) {
-        quizBtn.textContent = "Quiz Mode: ON";
-        quizBtn.className = "w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border border-[#C59B27] bg-[#FCF8EC] text-[#9E7914] active:scale-[0.99] transition cursor-pointer";
-      } else {
-        quizBtn.textContent = "Quiz Mode: OFF";
-        quizBtn.className = "w-full py-2.5 px-3 rounded-xl text-xs sm:text-sm font-semibold border border-[#E6E2D8] bg-[#FAF9F6] text-[#182338] hover:bg-[#F2EFE9] active:scale-[0.99] transition cursor-pointer";
-      }
-
-      document.querySelectorAll(".shuffle-mode-btn").forEach(btn => {
-        const m = btn.getAttribute("data-shuffle");
-        const active = m === state.shuffleMode;
-        btn.className = active
-          ? "shuffle-mode-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-[#182338] text-white transition cursor-pointer"
-          : "shuffle-mode-btn px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF9F6] text-[#5C667A] border border-[#E6E2D8] hover:bg-[#F2EFE9] transition cursor-pointer";
-      });
-
-      document.querySelectorAll(".card-scope-btn").forEach(btn => {
+      document.querySelectorAll(".scope-pill").forEach(btn => {
         const sc = btn.getAttribute("data-scope");
         const active = sc === state.scope;
         btn.className = active
-          ? "card-scope-btn px-2.5 py-1 rounded-full text-xs font-semibold bg-[#182338] text-white transition cursor-pointer"
-          : "card-scope-btn px-2.5 py-1 rounded-full text-xs font-medium bg-[#FAF9F6] text-[#5C667A] border border-[#E6E2D8] hover:bg-[#F2EFE9] transition cursor-pointer";
+          ? "scope-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#182338] text-white transition shrink-0 cursor-pointer"
+          : "scope-pill px-3 py-1 rounded-full text-xs font-medium bg-[#FAF9F6] text-[#5C667A] border border-[#E6E2D8] hover:bg-[#F2EFE9] transition shrink-0 cursor-pointer";
       });
 
-      document.querySelectorAll(".status-pill-btn").forEach(btn => {
+      const quizBtn = document.getElementById("quizModeBtn");
+      quizBtn.setAttribute("aria-pressed", String(state.quizMode));
+      if (state.quizMode) {
+        quizBtn.textContent = "Quiz Mode: ON";
+        quizBtn.className = "py-2 px-2.5 rounded-xl text-xs font-semibold border border-[#C59B27] bg-[#FCF8EC] text-[#9E7914] transition cursor-pointer truncate";
+      } else {
+        quizBtn.textContent = "Quiz Mode: OFF";
+        quizBtn.className = "py-2 px-2.5 rounded-xl text-xs font-semibold border border-[#E6E2D8] bg-[#FAF9F6] text-[#182338] hover:bg-[#F2EFE9] transition cursor-pointer truncate";
+      }
+
+      const drawerBtn = document.getElementById("randomDrawerToggle");
+      const drawer = document.getElementById("randomDrawer");
+      drawerBtn.setAttribute("aria-expanded", String(state.randomDrawerOpen));
+      drawer.classList.toggle("hidden", !state.randomDrawerOpen);
+
+      document.querySelectorAll(".status-pill").forEach(btn => {
         const st = btn.getAttribute("data-status");
         const active = st === state.statusFilter;
         btn.className = active
-          ? "status-pill-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-[#182338] text-white transition cursor-pointer"
-          : "status-pill-btn px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-[#FAF9F6] text-[#5C667A] border border-[#E6E2D8] hover:bg-[#F2EFE9] hover:text-[#182338] transition cursor-pointer";
+          ? "status-pill px-3 py-1 rounded-full text-xs font-semibold bg-[#182338] text-white transition cursor-pointer"
+          : "status-pill px-3 py-1 rounded-full text-xs font-medium bg-[#FAF9F6] text-[#5C667A] border border-[#E6E2D8] hover:bg-[#F2EFE9] hover:text-[#182338] transition cursor-pointer";
       });
 
-      const scopeDeckCards = getDeckCards();
-      const masteredTotal = scopeDeckCards.filter(c => getCardStatus(c.id) === "mastered").length;
-      document.getElementById("masteredSummaryText").textContent = `Mastered: ${masteredTotal} / ${scopeDeckCards.length}`;
-      document.getElementById("shuffleRoundNote").textContent = `🔀 ${state.lastShuffleMessage}`;
+      const deckCards = getDeckBaseCards();
+      const masteredCount = deckCards.filter(c => getCardStatus(c.id) === "mastered").length;
+      document.getElementById("masteredCountText").textContent = `Mastered: ${masteredCount} / ${deckCards.length}`;
+
+      const round = state.roundByDeck[getOrderStorageKey()] || 1;
+      document.getElementById("orderStatusText").textContent = `Round #${round} • Non-repeating order`;
     }
 
-    function updatePerCardActionButtons(activeStatus, hasCard) {
-      const reviewBtn = document.getElementById("cardNeedReviewBtn");
-      const masterBtn = document.getElementById("cardMasterBtn");
-      const actionRow = document.getElementById("perCardActionRow");
+    function updateMasteryButtons(status, visible) {
+      const bar = document.getElementById("masteryActionBar");
+      const reviewBtn = document.getElementById("needReviewBtn");
+      const masterBtn = document.getElementById("masterBtn");
 
-      if (!hasCard) {
-        actionRow.classList.add("hidden");
+      if (!visible) {
+        bar.classList.add("hidden");
         return;
       }
-      actionRow.classList.remove("hidden");
+      bar.classList.remove("hidden");
 
-      if (activeStatus === "review") {
-        reviewBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border-2 border-[#C59B27] bg-[#FCF8EC] text-[#9E7914] transition active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 mm-font shadow-[0_1px_2px_rgba(197,155,39,0.12)]";
-      } else {
-        reviewBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border border-[#EAD79C] bg-white text-[#9E7914] hover:bg-[#FCF8EC] transition active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 mm-font";
-      }
+      reviewBtn.className = status === "review"
+        ? "py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border-2 border-[#C59B27] bg-[#FCF8EC] text-[#9E7914] transition active:scale-[0.99] cursor-pointer mm-font"
+        : "py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border border-[#EAD79C] bg-white text-[#9E7914] hover:bg-[#FCF8EC] transition active:scale-[0.99] cursor-pointer mm-font";
 
-      if (activeStatus === "mastered") {
-        masterBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border-2 border-emerald-700 bg-emerald-600 text-white transition active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 mm-font shadow-[0_1px_2px_rgba(5,150,105,0.18)]";
-      } else {
-        masterBtn.className = "py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border border-emerald-200 bg-white text-emerald-800 hover:bg-emerald-50 transition active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 mm-font";
-      }
+      masterBtn.className = status === "mastered"
+        ? "py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border-2 border-emerald-700 bg-emerald-600 text-white transition active:scale-[0.99] cursor-pointer mm-font"
+        : "py-3 px-4 rounded-2xl text-xs sm:text-sm font-semibold border border-emerald-200 bg-white text-emerald-800 hover:bg-emerald-50 transition active:scale-[0.99] cursor-pointer mm-font";
     }
 
     function renderCard() {
       const cards = getFilteredCards();
       const box = document.getElementById("flashcardBox");
-      const empty = document.getElementById("emptyStateBox");
-      const counterEl = document.getElementById("cardIndexCounter");
-      const statusBadge = document.getElementById("currentCardStatusBadge");
+      const empty = document.getElementById("emptyState");
+      const counter = document.getElementById("cardCounter");
+      const statusPill = document.getElementById("cardStatusPill");
       const prevBtn = document.getElementById("prevBtn");
+      const flipBtn = document.getElementById("flipBtn");
       const nextBtn = document.getElementById("nextBtn");
 
       if (cards.length === 0) {
         box.classList.add("hidden");
         empty.classList.remove("hidden");
-        counterEl.textContent = "Card 0 of 0";
-        statusBadge.textContent = "Empty";
-        statusBadge.className = "px-3 py-1 rounded-full text-xs font-semibold bg-white border border-[#E6E2D8] text-[#5C667A]";
+        counter.textContent = "Card 0 of 0";
+        statusPill.textContent = "Empty";
+        statusPill.className = "px-3 py-0.5 rounded-full text-xs font-semibold bg-white border border-[#E6E2D8] text-[#5C667A]";
         prevBtn.disabled = true;
+        flipBtn.disabled = true;
         nextBtn.disabled = true;
-        updatePerCardActionButtons("unseen", false);
+        updateMasteryButtons("unseen", false);
         return;
       }
 
@@ -2111,41 +2102,41 @@
       if (state.currentIndex < 0) state.currentIndex = cards.length - 1;
 
       const card = cards[state.currentIndex];
-      const st = getCardStatus(card.id);
+      const status = getCardStatus(card.id);
 
-      counterEl.textContent = `Card ${state.currentIndex + 1} of ${cards.length}`;
-      statusBadge.textContent = getStatusLabel(st);
-      statusBadge.className = `px-3 py-1 rounded-full text-xs font-semibold border ${getStatusPillStyle(st)}`;
+      counter.textContent = `Card ${state.currentIndex + 1} of ${cards.length}`;
+      statusPill.textContent = getStatusLabel(status);
+      statusPill.className = `px-3 py-0.5 rounded-full text-xs font-semibold border ${getStatusBadgeClasses(status)}`;
 
-      // Front face strictly shows ONLY the target Kanji or 熟語 character centered
-      const frontText = document.getElementById("frontCharacterText");
-      frontText.textContent = card.target;
-      const len = card.target.length;
-      frontText.className = len <= 2
+      // Front face: ONLY the target Kanji or 熟語 character
+      const frontTarget = document.getElementById("frontTarget");
+      frontTarget.textContent = card.target;
+      const chars = card.target.length;
+      frontTarget.className = chars <= 2
         ? "jp-font font-bold text-[#182338] text-center leading-tight break-words text-7xl sm:text-8xl"
-        : len <= 5
+        : chars <= 5
           ? "jp-font font-bold text-[#182338] text-center leading-tight break-words text-5xl sm:text-6xl"
           : "jp-font font-bold text-[#182338] text-center leading-tight break-words text-3xl sm:text-5xl";
 
       // Back face details
-      const kindBadge = document.getElementById("backKindBadge");
+      const typeBadge = document.getElementById("backTypeBadge");
       if (card.kind === "kanji") {
-        kindBadge.textContent = "Kanji";
-        kindBadge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#182338] text-white";
+        typeBadge.textContent = "Kanji";
+        typeBadge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#182338] text-white";
       } else {
-        kindBadge.textContent = "熟語";
-        kindBadge.className = "inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold bg-[#FCF8EC] text-[#9E7914] border border-[#EAD79C]";
+        typeBadge.textContent = "熟語";
+        typeBadge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[#FCF8EC] text-[#9E7914] border border-[#EAD79C]";
       }
 
-      document.getElementById("backMetaPill").textContent = `${card.lessonLabel} • No. ${card.kanjiNo}`;
-      document.getElementById("backTargetText").textContent = card.target;
+      document.getElementById("backLessonNo").textContent = `${card.chLabel} • No. ${card.kanjiNo}`;
+      document.getElementById("backTargetWord").textContent = card.target;
 
-      const hideInQuiz = state.quizMode && !state.revealedIds[card.id];
-      const revealBtn = document.getElementById("quizRevealBtn");
-      const readingEl = document.getElementById("backReadingText");
-      const meaningEl = document.getElementById("backMeaningText");
+      const hiddenInQuiz = state.quizMode && !state.revealedIds[card.id];
+      const revealBtn = document.getElementById("revealAnswerBtn");
+      const readingEl = document.getElementById("backReading");
+      const meaningEl = document.getElementById("backMeaning");
 
-      if (hideInQuiz) {
+      if (hiddenInQuiz) {
         revealBtn.classList.remove("hidden");
         readingEl.textContent = "••• (Quiz Hidden)";
         meaningEl.textContent = "အဖြေကြည့်ရန် Reveal Answer ကို နှိပ်ပါ";
@@ -2155,26 +2146,23 @@
         meaningEl.textContent = card.meaning;
       }
 
-      document.getElementById("backParentKanji").textContent = `Kanji: ${card.parentKanji} (No. ${card.kanjiNo})`;
-      document.getElementById("backLessonName").textContent = card.lessonTitle;
+      document.getElementById("backSourceNote").textContent = `Kanji ${card.parentKanji} • ${card.lessonTitle}`;
 
-      updatePerCardActionButtons(st, true);
-
-      const inner = document.getElementById("flashcardInner");
-      inner.classList.toggle("is-flipped", state.isFlipped);
+      updateMasteryButtons(status, true);
+      document.getElementById("flashcardInner").classList.toggle("is-flipped", state.isFlipped);
 
       prevBtn.disabled = cards.length <= 1;
+      flipBtn.disabled = false;
       nextBtn.disabled = cards.length <= 1;
     }
 
     function flipCard() {
-      const cards = getFilteredCards();
-      if (cards.length === 0) return;
+      if (getFilteredCards().length === 0) return;
       state.isFlipped = !state.isFlipped;
       document.getElementById("flashcardInner").classList.toggle("is-flipped", state.isFlipped);
     }
 
-    function goNextCard() {
+    function nextCard() {
       const cards = getFilteredCards();
       if (cards.length === 0) return;
       state.currentIndex = (state.currentIndex + 1) % cards.length;
@@ -2182,7 +2170,7 @@
       renderCard();
     }
 
-    function goPrevCard() {
+    function prevCard() {
       const cards = getFilteredCards();
       if (cards.length === 0) return;
       state.currentIndex = (state.currentIndex - 1 + cards.length) % cards.length;
@@ -2190,92 +2178,105 @@
       renderCard();
     }
 
-    /**
-     * Marks the current card as 'review' (Need Review), 'mastered' (Master), or 'unseen'.
-     * If a status filter excludes the updated card, keeps index in bounds smoothly.
-     */
-    function applyCardMastery(nextStatus, autoAdvance = true) {
-      const cardsBefore = getFilteredCards();
-      if (cardsBefore.length === 0) return;
-      const card = cardsBefore[state.currentIndex];
+    function setMasteryStatus(nextStatus, advance = true) {
+      const beforeCards = getFilteredCards();
+      if (beforeCards.length === 0) return;
+      const card = beforeCards[state.currentIndex];
       state.mastery[card.id] = nextStatus;
-      saveStorage();
+      saveState();
 
-      const cardsAfter = getFilteredCards();
-      const stillInFilter = cardsAfter.some(c => c.id === card.id);
+      const afterCards = getFilteredCards();
+      const stillVisible = afterCards.some(c => c.id === card.id);
 
-      if (autoAdvance && cardsAfter.length > 1) {
-        if (stillInFilter) {
-          const newPos = cardsAfter.findIndex(c => c.id === card.id);
-          state.currentIndex = (newPos + 1) % cardsAfter.length;
-        } else if (state.currentIndex >= cardsAfter.length) {
+      if (advance && afterCards.length > 1) {
+        if (stillVisible) {
+          const pos = afterCards.findIndex(c => c.id === card.id);
+          state.currentIndex = (pos + 1) % afterCards.length;
+        } else if (state.currentIndex >= afterCards.length) {
           state.currentIndex = 0;
         }
         state.isFlipped = false;
-      } else if (!stillInFilter) {
+      } else if (!stillVisible) {
         state.currentIndex = 0;
         state.isFlipped = false;
       }
 
       renderControls();
-      renderPerLessonRandom();
+      renderLessonRandomChips();
       renderCard();
-
-      const labelText = nextStatus === "mastered" ? "Mastered" : nextStatus === "review" ? "Need Review" : "Unseen";
-      showToast(`${card.target} → ${labelText}`);
+      showToast(`${card.target} → ${getStatusLabel(nextStatus)}`);
     }
 
-    let toastTimer = null;
-    function showToast(msg, confirmCallback = null) {
+    let toastTimeout = null;
+    function showToast(message, onConfirm = null) {
       const bar = document.getElementById("toastBar");
-      const text = document.getElementById("toastText");
-      const actions = document.getElementById("toastActions");
+      const msgEl = document.getElementById("toastMessage");
+      const actionsEl = document.getElementById("toastActions");
 
-      if (toastTimer) clearTimeout(toastTimer);
-      text.textContent = msg;
-      actions.innerHTML = "";
+      if (toastTimeout) clearTimeout(toastTimeout);
+      msgEl.textContent = message;
+      actionsEl.innerHTML = "";
 
-      if (typeof confirmCallback === "function") {
-        const yesBtn = document.createElement("button");
-        yesBtn.type = "button";
-        yesBtn.textContent = "Confirm";
-        yesBtn.className = "px-2.5 py-1 rounded-lg bg-[#C59B27] text-[#182338] font-semibold text-xs cursor-pointer";
-        yesBtn.addEventListener("click", () => {
+      if (typeof onConfirm === "function") {
+        const confirmBtn = document.createElement("button");
+        confirmBtn.type = "button";
+        confirmBtn.textContent = "Confirm";
+        confirmBtn.className = "px-2.5 py-1 rounded-lg bg-[#C59B27] text-[#182338] font-semibold text-xs cursor-pointer";
+        confirmBtn.addEventListener("click", () => {
           bar.classList.add("hidden");
-          confirmCallback();
+          onConfirm();
         });
 
-        const noBtn = document.createElement("button");
-        noBtn.type = "button";
-        noBtn.textContent = "Cancel";
-        noBtn.className = "px-2.5 py-1 rounded-lg bg-white/15 text-white font-medium text-xs cursor-pointer";
-        noBtn.addEventListener("click", () => bar.classList.add("hidden"));
+        const cancelBtn = document.createElement("button");
+        cancelBtn.type = "button";
+        cancelBtn.textContent = "Cancel";
+        cancelBtn.className = "px-2.5 py-1 rounded-lg bg-white/15 text-white font-medium text-xs cursor-pointer";
+        cancelBtn.addEventListener("click", () => bar.classList.add("hidden"));
 
-        actions.appendChild(yesBtn);
-        actions.appendChild(noBtn);
+        actionsEl.appendChild(confirmBtn);
+        actionsEl.appendChild(cancelBtn);
       } else {
-        toastTimer = setTimeout(() => {
+        toastTimeout = setTimeout(() => {
           bar.classList.add("hidden");
-        }, 2000);
+        }, 1900);
       }
 
       bar.classList.remove("hidden");
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-      loadStorage();
+      loadState();
 
-      if (state.shuffleMode !== "seq") {
-        const base = getDeckCards();
-        const key = getOrderKey();
-        const prevIds = Array.isArray(state.ordersByKey[key]) ? state.ordersByKey[key] : [];
-        state.ordersByKey[key] = createNonRepeatingOrder(base, prevIds, state.shuffleMode === "smart");
-        saveStorage();
+      const base = getDeckBaseCards();
+      const storageKey = getOrderStorageKey();
+      const prevIds = Array.isArray(state.ordersByDeck[storageKey]) ? state.ordersByDeck[storageKey] : [];
+      const validSet = new Set(base.map(c => c.id));
+      if (base.length > 0 && (prevIds.length !== base.length || !prevIds.every(id => validSet.has(id)))) {
+        state.ordersByDeck[storageKey] = buildNonRepeatingOrder(base, prevIds);
+        state.roundByDeck[storageKey] = (state.roundByDeck[storageKey] || 0) + 1;
+        saveState();
       }
 
       renderDecks();
       renderControls();
       renderCard();
+
+      document.querySelectorAll(".scope-pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.scope = btn.getAttribute("data-scope");
+          const nextBase = getDeckBaseCards();
+          const nextKey = getOrderStorageKey();
+          const nextPrev = Array.isArray(state.ordersByDeck[nextKey]) ? state.ordersByDeck[nextKey] : [];
+          state.ordersByDeck[nextKey] = buildNonRepeatingOrder(nextBase, nextPrev);
+          state.roundByDeck[nextKey] = (state.roundByDeck[nextKey] || 0) + 1;
+          state.currentIndex = 0;
+          state.isFlipped = false;
+          saveState();
+          renderDecks();
+          renderControls();
+          renderCard();
+        });
+      });
 
       document.getElementById("nextStepBtn").addEventListener("click", () => {
         const idx = DECKS.findIndex(d => d.key === state.deckKey);
@@ -2291,7 +2292,7 @@
         clearSearchBtn.classList.toggle("hidden", state.searchQuery.length === 0);
         state.currentIndex = 0;
         state.isFlipped = false;
-        renderPerLessonRandom();
+        renderLessonRandomChips();
         renderCard();
       });
 
@@ -2301,19 +2302,19 @@
         clearSearchBtn.classList.add("hidden");
         state.currentIndex = 0;
         state.isFlipped = false;
-        renderPerLessonRandom();
+        renderLessonRandomChips();
         renderCard();
       });
 
-      document.getElementById("quizModeToggleBtn").addEventListener("click", () => {
+      document.getElementById("quizModeBtn").addEventListener("click", () => {
         state.quizMode = !state.quizMode;
         if (!state.quizMode) state.revealedIds = {};
-        saveStorage();
+        saveState();
         renderControls();
         renderCard();
       });
 
-      document.getElementById("quizRevealBtn").addEventListener("click", e => {
+      document.getElementById("revealAnswerBtn").addEventListener("click", e => {
         e.stopPropagation();
         const cards = getFilteredCards();
         if (cards.length === 0) return;
@@ -2321,55 +2322,23 @@
         renderCard();
       });
 
-      document.getElementById("randomDeckBtn").addEventListener("click", triggerRandomFromDeck);
+      document.getElementById("shuffleBtn").addEventListener("click", rotateShuffleOrder);
 
-      document.getElementById("shuffleNowBtn").addEventListener("click", () => {
-        reshuffleCurrentDeck("အစီအစဉ်ပြန်မွှေပြီးပါပြီ");
+      document.getElementById("randomDrawerToggle").addEventListener("click", () => {
+        state.randomDrawerOpen = !state.randomDrawerOpen;
+        renderControls();
       });
 
-      document.querySelectorAll(".shuffle-mode-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          const m = btn.getAttribute("data-shuffle");
-          state.shuffleMode = m;
-          state.currentIndex = 0;
-          state.isFlipped = false;
-          if (m === "seq") {
-            state.lastShuffleMessage = "Sequential order";
-            saveStorage();
-            renderControls();
-            renderCard();
-          } else {
-            reshuffleCurrentDeck(m === "smart" ? "Smart non-repeating order" : "Auto shuffled order");
-          }
-        });
-      });
+      document.getElementById("randomCurrentDeckBtn").addEventListener("click", pickRandomFromCurrentDeck);
 
-      document.querySelectorAll(".card-scope-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-          state.scope = btn.getAttribute("data-scope");
-          if (state.shuffleMode !== "seq") {
-            const base = getDeckCards();
-            const key = getOrderKey();
-            const prevIds = Array.isArray(state.ordersByKey[key]) ? state.ordersByKey[key] : [];
-            state.ordersByKey[key] = createNonRepeatingOrder(base, prevIds, state.shuffleMode === "smart");
-          }
-          state.currentIndex = 0;
-          state.isFlipped = false;
-          saveStorage();
-          renderDecks();
-          renderControls();
-          renderCard();
-        });
-      });
-
-      document.querySelectorAll(".status-pill-btn").forEach(btn => {
+      document.querySelectorAll(".status-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           state.statusFilter = btn.getAttribute("data-status");
           state.currentIndex = 0;
           state.isFlipped = false;
-          saveStorage();
+          saveState();
           renderControls();
-          renderPerLessonRandom();
+          renderLessonRandomChips();
           renderCard();
         });
       });
@@ -2381,35 +2350,31 @@
           flipCard();
         }
       });
-      document.getElementById("flipBackBtn").addEventListener("click", e => {
+      document.getElementById("backFlipBtn").addEventListener("click", e => {
         e.stopPropagation();
         flipCard();
       });
+      document.getElementById("flipBtn").addEventListener("click", flipCard);
+      document.getElementById("prevBtn").addEventListener("click", prevCard);
+      document.getElementById("nextBtn").addEventListener("click", nextCard);
 
-      document.getElementById("cardNeedReviewBtn").addEventListener("click", () => {
-        applyCardMastery("review", true);
-      });
-      document.getElementById("cardMasterBtn").addEventListener("click", () => {
-        applyCardMastery("mastered", true);
-      });
-      document.getElementById("setUnseenBtn").addEventListener("click", e => {
+      document.getElementById("needReviewBtn").addEventListener("click", () => setMasteryStatus("review", true));
+      document.getElementById("masterBtn").addEventListener("click", () => setMasteryStatus("mastered", true));
+      document.getElementById("markUnseenBtn").addEventListener("click", e => {
         e.stopPropagation();
-        applyCardMastery("unseen", false);
+        setMasteryStatus("unseen", false);
       });
 
-      document.getElementById("prevBtn").addEventListener("click", goPrevCard);
-      document.getElementById("nextBtn").addEventListener("click", goNextCard);
-
-      document.getElementById("resetFilterBtn").addEventListener("click", () => {
+      document.getElementById("clearFiltersBtn").addEventListener("click", () => {
         state.statusFilter = "all";
         state.searchQuery = "";
         searchInput.value = "";
         clearSearchBtn.classList.add("hidden");
         state.currentIndex = 0;
         state.isFlipped = false;
-        saveStorage();
+        saveState();
         renderControls();
-        renderPerLessonRandom();
+        renderLessonRandomChips();
         renderCard();
       });
 
@@ -2417,17 +2382,17 @@
         showToast("လေ့လာမှုမှတ်တမ်းအားလုံး Reset လုပ်မလား?", () => {
           state.mastery = {};
           state.revealedIds = {};
-          state.ordersByKey = {};
+          state.ordersByDeck = {};
+          state.roundByDeck = {};
           state.lastRandomId = null;
-          state.lastRandomLabel = "";
+          state.lastPickedText = "";
           state.currentIndex = 0;
           state.isFlipped = false;
-          if (state.shuffleMode !== "seq") {
-            const base = getDeckCards();
-            state.ordersByKey[getOrderKey()] = createNonRepeatingOrder(base, [], state.shuffleMode === "smart");
-            state.lastShuffleMessage = "Reset & freshly shuffled";
-          }
-          saveStorage();
+          const resetBase = getDeckBaseCards();
+          const resetKey = getOrderStorageKey();
+          state.ordersByDeck[resetKey] = buildNonRepeatingOrder(resetBase, []);
+          state.roundByDeck[resetKey] = 1;
+          saveState();
           renderDecks();
           renderControls();
           renderCard();
@@ -2435,22 +2400,22 @@
         });
       });
 
-      let startX = 0;
-      let startY = 0;
-      const box = document.getElementById("flashcardBox");
-      box.addEventListener("touchstart", e => {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      const stageBox = document.getElementById("flashcardBox");
+      stageBox.addEventListener("touchstart", e => {
         if (!e.changedTouches || e.changedTouches.length === 0) return;
-        startX = e.changedTouches[0].clientX;
-        startY = e.changedTouches[0].clientY;
+        touchStartX = e.changedTouches[0].clientX;
+        touchStartY = e.changedTouches[0].clientY;
       }, { passive: true });
 
-      box.addEventListener("touchend", e => {
+      stageBox.addEventListener("touchend", e => {
         if (!e.changedTouches || e.changedTouches.length === 0) return;
-        const dx = e.changedTouches[0].clientX - startX;
-        const dy = e.changedTouches[0].clientY - startY;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        const dy = e.changedTouches[0].clientY - touchStartY;
         if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.35) {
-          if (dx < 0) goNextCard();
-          else goPrevCard();
+          if (dx < 0) nextCard();
+          else prevCard();
         }
       }, { passive: true });
 
@@ -2460,16 +2425,10 @@
 
         if (e.key === "ArrowRight") {
           e.preventDefault();
-          goNextCard();
+          nextCard();
         } else if (e.key === "ArrowLeft") {
           e.preventDefault();
-          goPrevCard();
-        } else if (e.key === "r" || e.key === "R") {
-          e.preventDefault();
-          triggerRandomFromDeck();
-        } else if (e.key === "s" || e.key === "S") {
-          e.preventDefault();
-          reshuffleCurrentDeck("အစီအစဉ်ပြန်မွှေပြီးပါပြီ");
+          prevCard();
         } else if (e.key === " " || e.key === "Enter") {
           e.preventDefault();
           flipCard();
